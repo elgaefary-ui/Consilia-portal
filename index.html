@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Workroom</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -508,7 +513,7 @@ authBad:"Wrong email or password.",authPwShort:"Password must be at least 8 char
 authSetPwH:"Set your password",authSetPwP:"Choose a password for your Workroom account.",authSave:"Save password",authFail:"Something went wrong. Try again.",
 authSignUpH:"Create your account",authSignUpP:"After you sign up, an admin approves you and gives you a role.",authForgotH:"Reset your password",authForgotP:"Enter your email and we'll send you a reset link.",
 gNoteSb:"Admins invite people by email from the Team page. Each person's role controls what they can see and do.",
-inviteSent:"Invite email sent",inviteFail:"Member saved, but the invite email couldn't be sent."},
+inviteSent:"Invite email sent",sendInvite:"Send invite",inviteLinked:"This email already has an account. It is now linked to this member with their role.",inviteFail:"Member saved, but the invite email couldn't be sent."},
 ar:{allTasks:"كل المهام",myTasks:"مهامي",activity:"سجل النشاط",team:"الفريق والأدوار",settings:"مراحل العمل والحقول",docs:"المستندات",spaces:"المساحات",newSpace:"مساحة جديدة",newProject:"مشروع جديد",newPage:"صفحة جديدة",board:"لوحة",list:"قائمة",search:"ابحث في المهام",anyone:"كل الفريق",unassigned:"غير مُسندة",anyPriority:"كل الأولويات",newTask:"مهمة جديدة",addTask:"+ أضف مهمة (Enter)",
 pr_urgent:"عاجل",pr_high:"مرتفعة",pr_normal:"عادية",pr_low:"منخفضة",b_start:"لم تبدأ",b_active:"قيد التنفيذ",b_done:"تمت",
 title:"العنوان",assignees:"المسؤولون",due:"تاريخ التسليم",priority:"الأولوية",stage:"المرحلة",project:"المشروع",space:"المساحة",workflow:"مسار العمل",
@@ -558,7 +563,7 @@ authBad:"الإيميل أو الباسورد غلط.",authPwShort:"الباسو
 authSetPwH:"اعمل الباسورد بتاعك",authSetPwP:"اختار باسورد لحسابك على Workroom.",authSave:"حفظ الباسورد",authFail:"حصلت مشكلة. جرّب تاني.",
 authSignUpH:"إنشاء حسابك",authSignUpP:"بعد ما تسجّل، مدير هيوافق عليك ويحددلك دورك.",authForgotH:"تغيير الباسورد",authForgotP:"اكتب إيميلك وهنبعتلك لينك تغيّر بيه الباسورد.",
 gNoteSb:"المديرين بيضيفوا الناس بالإيميل من صفحة الفريق. دور كل شخص بيحدد هو يشوف ويعمل إيه.",
-inviteSent:"تم إرسال إيميل الدعوة",inviteFail:"العضو اتحفظ، بس إيميل الدعوة ما اتبعتش."}
+inviteSent:"تم إرسال إيميل الدعوة",sendInvite:"إرسال دعوة",inviteLinked:"الإيميل ده عنده حساب بالفعل، واتربط بالعضو ده بدوره.",inviteFail:"العضو اتحفظ، بس إيميل الدعوة ما اتبعتش."}
 };
 const PRIOS=["urgent","high","normal","low"];
 const COLORS=["#C2410C","#2F6FEB","#23935F","#8E4FCB","#D17A1E","#0E8C9A","#D23F7A","#5B6478"];
@@ -1481,7 +1486,7 @@ function memberModal(id){const m=id&&S.members[id];accPick=m?(m.uid||""):"";
     const mid=m?id:"mb-"+newId();
     const saved=m?patch("members",id,data):put("members",mid,Object.assign(data,{createdAt:Date.now()}));
     if(S.backend==="sb"&&SB&&email&&!data.uid&&(!m||normEmail(m.email)!==email))Promise.resolve(saved).then(()=>sbInvite(mid,data));
-  },m?`<button type="button" class="btn danger left" data-act="arm" data-do="del-member" data-id="${esc(id)}">${t("remove")}</button>`:"");
+  },m?`<button type="button" class="btn danger left" data-act="arm" data-do="del-member" data-id="${esc(id)}">${t("remove")}</button>${S.backend==="sb"&&m.email&&!m.uid?`<button type="button" class="btn" data-act="invite-member" data-id="${esc(id)}">${ic("send")}${t("sendInvite")}</button>`:""}`:"");
   renderAccCur();
 }
 async function renderAccCur(){const el=$("#m-acc-cur");if(!el)return;
@@ -1545,6 +1550,7 @@ document.addEventListener("click",e=>{
       case "toggle-side":document.body.classList.toggle("side-open");return;
       case "gate-enter":S.entered=true;try{sessionStorage.setItem("wr.in","1")}catch(x){}break;
       case "gate-demo":S.previewRole=a.dataset.role||"";S.demoMember=a.dataset.id||null;S.entered=true;S.page="tasks";S.projectId=null;break;
+      case "invite-member":{const mm=S.members[id];if(mm&&can("members")&&SB){const b=a;b.disabled=true;sbInvite(id,mm).finally(()=>{b.disabled=false})}return}
       case "auth-mode":S.authMode=a.dataset.mode||"signin";break;
       case "exit":if(S.backend==="sb"&&SB){try{sessionStorage.removeItem("wr.in")}catch(x){}SB.auth.signOut().finally(()=>location.reload());return}S.entered=false;try{sessionStorage.removeItem("wr.in")}catch(x){}S.previewRole="";S.demoMember=null;document.body.classList.remove("side-open");break;
       case "gate-cancel":if(S.uid&&DB)DB.doc("requests/"+S.uid).delete().catch(onWriteErr);return;
@@ -1806,8 +1812,14 @@ const SBROOM={join(name){return new Promise((res,rej)=>{
   ch.on("presence",{event:"sync"},()=>fns.forEach(f=>f()));
   let done=false;ch.subscribe(st=>{if(done)return;if(st==="SUBSCRIBED"){done=true;res(r)}else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"){done=true;rej(new Error(st))}})})}};
 async function sbInvite(memberId,d){
+  let why="";
   try{const {data,error}=await SB.functions.invoke("invite-member",{body:{memberId,email:d.email,name:d.name,role:d.role,title:d.title,team:d.team,spaces:d.spaces||[]}});
-    if(error||(data&&data.error))throw error||new Error(data.error);if(data&&data.invited)toast(t("inviteSent"))}catch(e){toast(t("inviteFail"))}}
+    if(error){try{const j=error.context&&await error.context.json();why=(j&&(j.detail||j.error))||""}catch(x){}
+      if(!why)why=/404|not found/i.test(String(error.message||""))||(error.context&&error.context.status===404)?"invite-member function is not deployed":String(error.message||"");throw error}
+    if(data&&data.linked){toast(t("inviteLinked"));return}
+    if(data&&data.error){why=data.detail||data.error;throw new Error(why)}
+    if(data&&data.invited)toast(t("inviteSent"))}
+  catch(e){toast(t("inviteFail")+(why?" — "+String(why).slice(0,140):""))}}
 const siteUrl=()=>CFG.siteUrl||(location.origin+location.pathname);
 async function sbAuthSubmit(form){
   const err=$("#g-err"),msg=$("#g-msg"),btn=$("#"+form+" button[type=submit]");const say=m=>{if(err)err.textContent=m};say("");if(msg)msg.hidden=true;
@@ -1836,6 +1848,10 @@ async function sbStart(session){
 }
 async function sbBoot(){
   S.backend="sb";S.authMode="signin";
+  Object.assign(T.en,{emailHint:"Their work email. Save, then use Send invite: they get an email to set a password and sign in with this role. Or they can sign up themselves with this email.",
+    linkAcc:"Linked account",linkHint:"Pick someone who already has a Workroom account. Usually not needed: matching email links automatically."});
+  Object.assign(T.ar,{emailHint:"إيميل الشغل بتاعه. احفظ، وبعدين اضغط «إرسال دعوة»: هيوصله إيميل يعمل منه باسورد ويدخل بالدور ده. أو يقدر يعمل حساب بنفسه بنفس الإيميل.",
+    linkAcc:"الحساب المرتبط",linkHint:"اختار حد عنده حساب على Workroom بالفعل. غالبًا مش محتاج: الإيميل المطابق بيتربط تلقائيًا."});
   SB=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}});
   if(URL_TYPE==="recovery"||URL_TYPE==="invite")S.authView="setpw";
   SB.auth.onAuthStateChange((ev,session)=>{
