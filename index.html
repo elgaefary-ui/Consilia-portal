@@ -1316,7 +1316,7 @@ function wbFit(){const cv=$("#wb-canvas");if(!cv)return;const r=cv.getBoundingCl
   WB.view={z,x:r.width/2-(b[0]+b[2])/2*z,y:r.height/2-(b[1]+b[3])/2*z};wbApplyView()}
 function wbDbl(e){if(!can("board.edit"))return;const tg=e.target.closest(".wb-item");if(tg&&WB.items[tg.dataset.id]){wbStartEdit(tg.dataset.id);return}
   if(e.target.closest("[data-id]"))return;const p=toWorld(e);const id=wbNew("sticky",p[0]-90,p[1]-90,180,180);WB.sel=new Set([id]);wbEditSoon(id)}
-function wbStartEdit(id){const el=WB.els[id];if(!el||!can("board.edit"))return;if(WB.editing&&WB.editing!==id)wbCommitEdit();WB.editing=id;WB.sel=new Set([id]);const tx=el.firstChild;tx.contentEditable="true";tx.focus();
+function wbStartEdit(id){const el=WB.els[id];if(!el||!can("board.edit"))return;if(WB.editing&&WB.editing!==id)wbCommitEdit();WB.editing=id;WB.sel=new Set([id]);const tx=el.firstChild;tx.contentEditable="plaintext-only";if(tx.contentEditable!=="plaintext-only")tx.contentEditable="true";tx.focus();
   const r=document.createRange();r.selectNodeContents(tx);const s=getSelection();s.removeAllRanges();s.addRange(r);wbSched()}
 function wbCommitEdit(){const id=WB.editing;if(!id)return;WB.editing=null;const el=WB.els[id];
   if(el){const tx=el.firstChild;tx.contentEditable="false";const v=tx.textContent.slice(0,3000);const it=WB.items[id];
@@ -1332,6 +1332,13 @@ function wbKey(e){
   if(e.code==="Space"){WB.space=true;e.preventDefault();return true}
   if((e.key==="Delete"||e.key==="Backspace")&&ed&&WB.sel.size){e.preventDefault();wbDeleteSel();return true}
   if(e.key==="Escape"){WB.sel=new Set();wbSetTool("select");wbSched();return true}
+  if((e.key==="Enter"||e.key==="F2")&&ed&&WB.sel.size===1){const id=[...WB.sel][0],it=WB.items[id];if(it&&wbIsBox(it)){e.preventDefault();wbStartEdit(id);return true}}
+  if(e.key==="Tab"&&ed&&WB.sel.size===1){const it=wbGet([...WB.sel][0]);if(it&&wbIsBox(it)&&it.type!=="frame"){e.preventDefault();const nid=wbNew(it.type,(+it.x)+(+it.w)+60,+it.y,+it.w,+it.h,{color:it.color,fs:it.fs});
+    wbPut("i"+newId(),{type:"arrow",from:it.id,to:nid,x1:0,y1:0,x2:0,y2:0,color:"#5B6478",z:wbMaxZ()+1,by:S.uid||"",at:Date.now()});WB.sel=new Set([nid]);wbEditSoon(nid);return true}}
+  if(e.key.startsWith("Arrow")&&ed&&WB.sel.size){e.preventDefault();const st=e.shiftKey?40:8,dx=e.key==="ArrowLeft"?-st:e.key==="ArrowRight"?st:0,dy=e.key==="ArrowUp"?-st:e.key==="ArrowDown"?st:0;
+    [...WB.sel].forEach(id=>{const it=WB.items[id];if(!it)return;if(it.type==="arrow"){if(!it.from&&!it.to)wbPatch(id,{x1:(+it.x1||0)+dx,y1:(+it.y1||0)+dy,x2:(+it.x2||0)+dx,y2:(+it.y2||0)+dy})}else wbPatch(id,{x:(+it.x||0)+dx,y:(+it.y||0)+dy})});return true}
+  if(mod&&k==="c"&&WB.sel.size){WB.clip=[...WB.sel].filter(i=>WB.items[i]).map(i=>JSON.parse(JSON.stringify(WB.items[i])));WB.clipIds=[...WB.sel];return true}
+  if(mod&&k==="v"&&ed&&WB.clip&&WB.clip.length){e.preventDefault();WB.sel=new Set(WB.clipIds.filter(i=>WB.items[i]));wbDuplicate();return true}
   if(mod&&k==="d"&&ed){e.preventDefault();wbDuplicate();return true}
   if(mod&&k==="a"){e.preventDefault();WB.sel=new Set(Object.keys(WB.items));wbSched();return true}
   if(mod&&(k==="="||k==="+")){e.preventDefault();wbZoomCenter(1.2);return true}
@@ -1623,7 +1630,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{
   const bt=e.target.closest&&e.target.closest(".editor .bt");if(bt){edKey(e);return}
-  if(e.target.classList&&e.target.classList.contains("wb-tx")){const it=WB.items[WB.editing];if(e.key==="Escape"||(e.key==="Enter"&&(e.ctrlKey||e.metaKey||(it&&it.type!=="sticky"&&!e.shiftKey)))){e.preventDefault();e.target.blur()}return}
+  if(e.target.classList&&e.target.classList.contains("wb-tx")){const it=WB.items[WB.editing];if(e.key==="Escape"||(e.key==="Enter"&&(e.ctrlKey||e.metaKey||(it&&it.type==="frame"&&!e.shiftKey)))){e.preventDefault();e.target.blur()}return}
   if(S.page==="board"&&!isTyping(e.target)&&!$("#modal-root").innerHTML&&!S.openTask&&wbKey(e))return;
   if(e.key==="Escape"){if(SL){closeSlash();return}if($("#modal-root").innerHTML)closeModal();else if(S.openTask)closeTask();document.body.classList.remove("side-open");return}
   const qa=e.target.closest&&e.target.closest("[data-qa]");
@@ -1748,12 +1755,14 @@ function sbRoute(path){const s=String(path).split("/").filter(Boolean);
   throw Object.assign(new Error("Unknown path "+path),{code:"invalid_argument"})}
 function sbErr(e){const m=(e&&e.message)||String(e||"");
   return Object.assign(new Error(m),{code:/row-level security|not allowed|permission|JWT/i.test(m)?"permission_denied":/quota|too many|rate/i.test(m)?"quota_exceeded":"unavailable"})}
+const SBLIVE=new Set();
+function sbLocal(r,id,kind,data){SBLIVE.forEach(L=>{if(L.table!==r.table||(r.parentCol&&L.parent!==r.parent))return;L.local(id,kind,data)})}
 function sbDoc(path){const r=sbRoute(path);
   return {
-    async set(data){const row={id:r.id,data};if(r.parentCol)row[r.parentCol]=r.parent;
-      const {error}=await SB.from(r.table).upsert(row,{onConflict:r.parentCol?r.parentCol+",id":"id"});if(error)throw sbErr(error)},
-    async update(data){const {error}=await SB.rpc("wr_patch",{p_table:r.table,p_id:r.id,p_patch:data,p_parent:r.parent||null});if(error)throw sbErr(error)},
-    async delete(){let q=SB.from(r.table).delete().eq("id",r.id);if(r.parentCol)q=q.eq(r.parentCol,r.parent);const {error}=await q;if(error)throw sbErr(error)}}}
+    async set(data){const row={id:r.id,data};if(r.parentCol)row[r.parentCol]=r.parent;sbLocal(r,r.id,"set",data);
+      const {error}=await SB.from(r.table).upsert(row,{onConflict:r.parentCol?r.parentCol+",id":"id"});if(error){sbLocal(r,r.id,"reload");throw sbErr(error)}},
+    async update(data){sbLocal(r,r.id,"patch",data);const {error}=await SB.rpc("wr_patch",{p_table:r.table,p_id:r.id,p_patch:data,p_parent:r.parent||null});if(error){sbLocal(r,r.id,"reload");throw sbErr(error)}},
+    async delete(){sbLocal(r,r.id,"del");let q=SB.from(r.table).delete().eq("id",r.id);if(r.parentCol)q=q.eq(r.parentCol,r.parent);const {error}=await q;if(error){sbLocal(r,r.id,"reload");throw sbErr(error)}}}}
 function sbCol(path,opts){opts=opts||{};const r=sbRoute(path);const w=(o)=>sbCol(path,Object.assign({},opts,o));
   return {
     doc:id=>sbDoc(path+"/"+id),
@@ -1766,7 +1775,7 @@ function sbCol(path,opts){opts=opts||{};const r=sbRoute(path);const w=(o)=>sbCol
         if(opts.order){const [f,d]=opts.order;const k=d==="desc"?-1:1;arr.sort((a,b)=>{const x=a.data[f],y=b.data[f];return (x>y?1:x<y?-1:0)*k})}
         if(opts.limit)arr=arr.slice(0,opts.limit);
         cb({docs:arr.map(x=>({id:x.id,data:()=>x.data})),metadata:{fromCache:false}})};
-      const sched=()=>{if(!timer)timer=setTimeout(emit,40)};
+      const sched=()=>{if(!timer)timer=setTimeout(emit,0)};
       const apply=p=>{const n=p.new,o=p.old;
         if(p.eventType==="DELETE"){if(o&&o.id!=null&&(!r.parentCol||o[r.parentCol]==null||o[r.parentCol]===r.parent))rows.delete(o.id);return}
         if(!n||n.id==null)return;if(r.parentCol&&n[r.parentCol]!==r.parent)return;
@@ -1783,6 +1792,14 @@ function sbCol(path,opts){opts=opts||{};const r=sbRoute(path);const w=(o)=>sbCol
           if(!alive)return;rows.clear();fresh.forEach((v,k)=>rows.set(k,v));ready=true;pend.splice(0).forEach(apply);emit()}
         catch(e){if(alive&&onErr)onErr(sbErr(e))}finally{loading=false}};
       const on=p=>{if(!alive)return;if(!ready){pend.push(p);return}apply(p);sched()};
+      const merge=(a,b)=>{const o=Object.assign({},a);for(const k in b){if(b[k]&&typeof b[k]==="object"&&!Array.isArray(b[k])&&o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k]))o[k]=merge(o[k],b[k]);else o[k]=b[k]}return o};
+      const L={table:r.table,parent:r.parent,local(id,kind,data){if(!alive)return;
+        if(kind==="reload"){if(!loading)load();return}
+        if(kind==="del")rows.delete(id);
+        else{const next=kind==="set"?data:merge(rows.get(id)||{},data);
+          if(wf&&String((next||{})[wf[0]])!==String(wf[1])){rows.delete(id)}else rows.set(id,next)}
+        if(ready)sched()}};
+      SBLIVE.add(L);
       const base={schema:"public",table:r.table},flt=r.parentCol?{filter:r.parentCol+"=eq."+r.parent}:{};
       const ch=SB.channel("wr-"+r.table+"-"+newId())
         .on("postgres_changes",Object.assign({event:"INSERT"},base,flt),on)
@@ -1792,7 +1809,7 @@ function sbCol(path,opts){opts=opts||{};const r=sbRoute(path);const w=(o)=>sbCol
       ch.subscribe(st=>{if(!alive)return;
         if(st==="SUBSCRIBED"){if(!joined){joined=true;if(!loading)load()}else if(!loading)load()}
         else if((st==="CHANNEL_ERROR"||st==="TIMED_OUT")&&!ready&&!loading)load()});
-      return ()=>{alive=false;clearTimeout(timer);SB.removeChannel(ch)}}}}
+      return ()=>{alive=false;SBLIVE.delete(L);clearTimeout(timer);SB.removeChannel(ch)}}}}
 const SBDB={doc:sbDoc,collection:p=>sbCol(p)};
 const isUuid=x=>/^[0-9a-f-]{36}$/i.test(String(x||""));
 const SBUSER={
