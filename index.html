@@ -385,6 +385,11 @@ td .sel{height:30px;font-size:13px}
 @media (max-width:700px){.wd-paper{padding:28px 20px;min-height:600px}.wd-desk{padding:10px 0 40px}}
 @media print{@page{margin:16mm}body *{visibility:hidden!important}#wd-paper,#wd-paper *{visibility:visible!important}
   #wd-paper{position:absolute;left:0;top:0;width:100%!important;zoom:1!important;box-shadow:none!important;padding:0!important;background:#fff!important;min-height:0!important}}
+@media print{body.print-task #app,body.print-task .scrim,body.print-task .dr-head .icon-btn,body.print-task .dr-head .pbtn,body.print-task .dr-foot,body.print-task .manual,body.print-task .sec .btn{display:none!important}
+  body.print-task *{visibility:visible!important}body.print-task,body.print-task html{height:auto!important;overflow:visible!important;background:#fff!important}
+  body.print-task .drawer{position:static!important;width:100%!important;height:auto!important;box-shadow:none!important;border:0!important;display:block!important;background:#fff!important}
+  body.print-task .dr-body{overflow:visible!important;height:auto!important;display:block!important}body.print-task .dr-body>*{margin-bottom:16px;break-inside:avoid-page}
+  body.print-task .dr-head{border:0}}
 .brand b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
 
 
@@ -1606,7 +1611,7 @@ function boardPageHTML(){
   const b=S.boards[S.boardId];if(!b)return `<div class="muted-c">${t("loading")}</div>`;const ed=can("board.edit");
   return `<header class="top"><button class="icon-btn menu-btn" data-act="toggle-side" aria-label="${t("menu")}">${ic("menu")}</button>
   <div class="crumb"><small>${ic("wb")}${t("boards")}</small><input id="wb-title" class="wb-title" value="${esc(b.title||"")}" placeholder="${t("untitledBoard")}" ${ed?"":"readonly"} aria-label="${t("title")}"></div>
-  <div class="top-actions"><span class="wb-here" id="wb-peers" hidden></span>${can("wiki.delete")?`<button class="btn danger sm" data-act="arm" data-do="del-board" data-id="${esc(S.boardId)}">${t("deleteBoard")}</button>`:""}</div></header>${banner()}
+  <div class="top-actions"><span class="wb-here" id="wb-peers" hidden></span><button class="btn sm" data-act="wb-print" title="${L("Print / PDF","طباعة / PDF")}">${ic("print")}<span class="lbl">${L("Print / PDF","طباعة / PDF")}</span></button>${can("wiki.delete")?`<button class="btn danger sm" data-act="arm" data-do="del-board" data-id="${esc(S.boardId)}">${t("deleteBoard")}</button>`:""}</div></header>${banner()}
   <section class="wb"><div class="wb-canvas tool-${WB.tool}" id="wb-canvas" tabindex="0" aria-label="${t("boards")}"><div class="wb-world" id="wb-world"><svg class="wb-svg" id="wb-svg" width="1" height="1" aria-hidden="true"></svg><div id="wb-items"></div></div><div class="wb-marquee" id="wb-marquee" hidden></div><div id="wb-cursors"></div></div>
   ${ed?`<div class="wb-tools" role="toolbar">${WB_TOOLS.map(x=>{if(!x)return "<hr>";const lab=L(({select:"Select (V)",hand:"Pan (H)",sticky:"Sticky note (N)",text:"Text (T)",shapes:"Shapes (R)",lines:"Lines & arrows (A)",pen:"Pen & highlighter (P)",frame:"Frame (F)",image:"Image (I)",tpl:"Templates"})[x[0]],({select:"تحديد (V)",hand:"تحريك (H)",sticky:"ورقة ملاحظات (N)",text:"نص (T)",shapes:"أشكال (R)",lines:"خطوط وأسهم (A)",pen:"قلم وهايلايتر (P)",frame:"إطار (F)",image:"صورة (I)",tpl:"قوالب"})[x[0]]);
     const act=x[0]==="shapes"||x[0]==="lines"||x[0]==="pen"?`data-act="wb-fly" data-f="${x[0]}"`:x[0]==="image"?'data-act="wb-img"':x[0]==="tpl"?'data-act="wb-tpl-open"':`data-act="wb-tool" data-t="${x[0]}"`;
@@ -1764,6 +1769,17 @@ function wbWheel(e){e.preventDefault();const r=$("#wb-canvas").getBoundingClient
   if(e.ctrlKey||e.metaKey||mw)wbZoomAt(Math.exp(-e.deltaY*(mw?0.0015:0.0025)),e.clientX-r.left,e.clientY-r.top);else{WB.view.x-=e.deltaX;WB.view.y-=e.deltaY;wbApplyView()}}
 function wbBounds(){let x1=Infinity,y1=Infinity,x2=-Infinity,y2=-Infinity;wbAll().forEach(it=>{let b;if(it.type==="arrow"){const [a,c]=wbArrowPts(it);b=[Math.min(a[0],c[0]),Math.min(a[1],c[1]),Math.max(a[0],c[0]),Math.max(a[1],c[1])]}else b=[+it.x||0,+it.y||0,(+it.x||0)+(+it.w||0),(+it.y||0)+(+it.h||0)];
   if(it.type==="frame")b[1]-=26;x1=Math.min(x1,b[0]);y1=Math.min(y1,b[1]);x2=Math.max(x2,b[2]);y2=Math.max(y2,b[3])});return x1===Infinity?null:[x1,y1,x2,y2]}
+function wbPrint(){
+  const b=wbBounds();if(!b){return}const pad=40,w=b[2]-b[0]+pad*2,h=b[3]-b[1]+pad*2;const sc=Math.min(1.5,1030/w,690/h);
+  const wd=$("#wb-world").cloneNode(true);wd.removeAttribute("id");wd.querySelectorAll(".wb-h,.wb-tk").forEach(x=>x.remove());wd.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));
+  wd.style.transform=`translate(${pad-b[0]}px,${pad-b[1]}px)`;
+  const css=[...document.querySelectorAll("style")].map(x=>x.textContent).join("\n");const title=esc((S.boards[S.boardId]||{}).title||t("untitledBoard"));
+  const fr=document.createElement("iframe");fr.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(fr);
+  const d=fr.contentDocument;d.open();
+  d.write(`<!doctype html><html lang="${S.lang}" dir="${S.lang==="ar"?"rtl":"ltr"}" data-theme="light"><head><meta charset="utf-8"><title>${title}</title><style>${css}</style><style>@media print{html body *{visibility:visible!important}}@page{size:A4 landscape;margin:8mm}html,body{height:auto!important;overflow:visible!important;background:#fff!important;color:#161925}body{display:block!important;margin:0}h1{font:600 16px system-ui,sans-serif;margin:0 0 6px}.pw{position:relative;overflow:hidden;width:${Math.round(w*sc)}px;height:${Math.round(h*sc)}px;direction:ltr}.pi{position:absolute;left:0;top:0;width:${Math.round(w)}px;height:${Math.round(h)}px;transform:scale(${sc});transform-origin:0 0}.wb-world{position:absolute;left:0;top:0}</style></head><body><h1>${title}</h1><div class="pw"><div class="pi">${wd.outerHTML}</div></div></body></html>`);d.close();
+  const go=()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){window.print()}setTimeout(()=>fr.remove(),60000)};
+  setTimeout(go,500);
+}
 function wbFit(){const cv=$("#wb-canvas");if(!cv)return;const r=cv.getBoundingClientRect();const b=wbBounds();if(!b){WB.view={x:r.width/2,y:r.height/2,z:1};wbApplyView();return}
   const pad=Math.min(80,r.width*0.08);const z=Math.max(0.1,Math.min(1.2,(r.width-pad*2)/Math.max(1,b[2]-b[0]),(r.height-pad*2)/Math.max(1,b[3]-b[1])));
   WB.view={z,x:r.width/2-(b[0]+b[2])/2*z,y:r.height/2-(b[1]+b[3])/2*z};wbApplyView()}
@@ -1847,7 +1863,7 @@ function openTask(id){
   const edT=can("task.edit");
   $("#drawer-root").innerHTML=`<div class="scrim" data-act="close-task"></div>
   <aside class="drawer" role="dialog" aria-modal="true" aria-label="${esc(tk.title)}">
-    <div class="dr-head"><span class="dr-proj" id="d-proj"></span><button class="icon-btn" data-act="close-task" aria-label="${t("close")}">${ic("x")}</button></div>
+    <div class="dr-head"><span class="dr-proj" id="d-proj"></span><button class="btn sm pbtn" data-act="print-task" title="${L("Print / PDF","طباعة / PDF")}">${ic("print")}<span class="lbl">${L("Print / PDF","طباعة / PDF")}</span></button><button class="icon-btn" data-act="close-task" aria-label="${t("close")}">${ic("x")}</button></div>
     <div class="dr-body">
       <input id="d-title" class="dr-title" aria-label="${t("title")}" ${edT?"":"readonly"}>
       <div class="sec"><h3>${t("stage")} <span class="dim" id="d-wfname"></span></h3><ol class="stages" id="d-stages"></ol></div>
@@ -2106,6 +2122,8 @@ document.addEventListener("click",e=>{
       case "modal-close":case "modal-bg":closeModal();return;
       case "arm":arm(a,()=>doDelete(a.dataset.do,id));return;
       case "close-task":closeTask();return;
+      case "print-task":{if(!S.openTask)return;const r=document.querySelector("#d-page .editor");if(r)flush(r);document.querySelectorAll(".drawer input,.drawer textarea").forEach(x=>{if(x.type==="checkbox"){x.toggleAttribute("checked",x.checked)}else x.setAttribute("value",x.value)});document.body.classList.add("print-task");const done=()=>{document.body.classList.remove("print-task");window.removeEventListener("afterprint",done)};window.addEventListener("afterprint",done);setTimeout(()=>window.print(),80);return}
+      case "wb-print":wbPrint();return;
       case "del-task":arm(a,()=>doDelete("del-task"));return;
       case "set-stage":if(can("task.edit"))setStage(S.openTask,a.dataset.k);return;
       case "toggle-assignee":{const tk=S.tasks[S.openTask];if(!tk||!can("task.edit"))return;const as=tk.assignees||[];const on=as.includes(id);patch("tasks",S.openTask,{assignees:on?as.filter(x=>x!==id):as.concat(id)});logAct(S.openTask,on?"unassign":"assign","",id);return}
