@@ -338,6 +338,29 @@ td .sel{height:30px;font-size:13px}
   #wd-paper{position:absolute;left:0;top:0;width:100%!important;zoom:1!important;box-shadow:none!important;padding:0!important;background:#fff!important;min-height:0!important}}
 .brand b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
 
+
+/* Notion-style table */
+.nt-wrap{overflow-x:auto;padding:0 0 40px}
+.nt{width:100%;border-collapse:collapse;min-width:780px;font-size:14px}
+.nt th{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:500;color:var(--muted);text-align:start;padding:0;border-block:1px solid var(--line);border-inline-end:1px solid var(--line);white-space:nowrap;background:var(--panel)}
+.nt th:last-child,.nt td:last-child{border-inline-end:0}
+.nt .th{display:flex;align-items:center;gap:7px;padding:8px 10px;font-size:13px}.nt .th svg.i{width:15px;height:15px;flex:none}
+.nt td{padding:0 10px;height:37px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);vertical-align:middle;white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis}
+.nt tr.row{cursor:pointer}.nt tr.row:hover td{background:var(--sunk)}
+.nt td.t-title{font-weight:600;min-width:230px;position:relative;padding-inline-end:70px}.nt .tt{display:block;overflow:hidden;text-overflow:ellipsis}
+.open-chip{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);display:none;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:3px 7px}
+.open-chip svg.i{width:12px;height:12px}.nt tr.row:hover .open-chip{display:inline-flex}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:1px 8px;border-radius:5px;font-size:13px;font-weight:500;line-height:20px;background:color-mix(in srgb,var(--pc) 22%,transparent);color:color-mix(in srgb,var(--pc) 70%,var(--ink))}
+.pill .pd{width:8px;height:8px;border-radius:50%;background:var(--pc)}
+.stwrap{position:relative;display:inline-block}.stwrap select{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.own{display:inline-flex;align-items:center;gap:8px}.own .av{margin:0;width:22px;height:22px;font-size:10px}
+.nt .nm{display:block;text-align:end;font-variant-numeric:tabular-nums}
+.nt td.late{color:var(--p-urgent)}
+.nt-new{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:var(--muted);padding:10px;text-align:start;border-bottom:1px solid var(--line)}.nt-new:hover{background:var(--sunk)}.nt-new svg.i{width:15px;height:15px}
+.nt-empty{padding:18px 10px;color:var(--muted)}
+.toolbar .tabs{background:none;padding:0;gap:6px}
+.toolbar .tab{border:1px solid transparent;border-radius:999px;padding:4px 12px}.toolbar .tab.on{background:var(--panel);border-color:var(--accent);color:var(--ink);box-shadow:none}
+
 /* Sign-in gate */
 #gate{position:fixed;inset:0;z-index:80;overflow:auto;background:var(--bg);display:grid;place-items:center;padding-block:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   background-image:radial-gradient(circle,var(--line) 1.1px,transparent 1.3px);background-size:24px 24px}
@@ -914,7 +937,7 @@ function mainHTML(){
     const mem=list("members");
     h+=`<div class="toolbar"><div class="tabs" role="tablist">
       <button class="tab ${S.view==="board"?"on":""}" data-act="view" data-v="board" role="tab" aria-selected="${S.view==="board"}">${ic("board")}${t("board")}</button>
-      <button class="tab ${S.view==="list"?"on":""}" data-act="view" data-v="list" role="tab" aria-selected="${S.view==="list"}">${ic("list")}${t("list")}</button></div>
+      <button class="tab ${S.view==="list"?"on":""}" data-act="view" data-v="list" role="tab" aria-selected="${S.view==="list"}">${ic("star")}${t("list")}</button></div>
       <span class="spacer"></span>
       <label class="field">${ic("search")}<input id="q" type="search" placeholder="${t("search")}" value="${esc(S.q)}" aria-label="${t("search")}"></label>
       ${S.page==="my"?"":`<select class="sel" id="fA" aria-label="${t("assignees")}"><option value="">${t("anyone")}</option><option value="__none" ${S.fA==="__none"?"selected":""}>${t("unassigned")}</option>${mem.map(m=>`<option value="${esc(m.id)}" ${S.fA===m.id?"selected":""}>${esc(m.name)}</option>`).join("")}</select>`}
@@ -977,22 +1000,33 @@ function boardHTML(){
 }
 function stageSelect(x,attrs){const w=wfOf(x);const cur=w.stages[stageIdx(x)].k;return `<select class="sel" ${attrs} aria-label="${t("stage")}" ${can("task.edit")?"":"disabled"}>${w.stages.map(s=>`<option value="${esc(s.k)}" ${s.k===cur?"selected":""}>${esc(s.name)}</option>`).join("")}</select>`}
 function fieldDisplay(f,v){if(v==null||v==="")return "—";if(f.type==="checkbox")return v?"✓":"—";if(f.type==="date")return esc(fmtDate(v));if(f.type==="person")return S.members[v]?esc(S.members[v].name):"—";if(f.type==="url")return /^https:\/\//.test(v)?`<a href="${esc(v)}" target="_blank" rel="noopener">${ic("link")}</a>`:esc(v);if(f.type==="number")return esc(nf(v));return esc(v)}
+Object.assign(I,{cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',usr:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/>',flag:'<path d="M5 21V4M5 5h12l-2 4 2 4H5"/>',dots:'<circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/>',hash:'<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>',star:'<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',lst:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'});
+function hueOf(str){let h=0;String(str).split("").forEach(c=>{h=(h*31+c.charCodeAt(0))%360});return `hsl(${h} 55% 48%)`}
+function pillHTML(label,color,dot){return `<span class="pill" style="--pc:${okColor(color)}">${dot?'<i class="pd"></i>':""}${esc(label)}</span>`}
+function fieldCell(f,v){if(v==null||v==="")return "";
+  if(f.type==="select"||f.type==="dropdown"||f.type==="status"||f.type==="tag"){return pillHTML(String(v),hueOf(v))}
+  if(f.type==="number"){const n=+v;return `<span class="nm">${esc(Number.isFinite(n)?new Intl.NumberFormat(loc(),{maximumFractionDigits:2}).format(n):v)}</span>`}
+  if(f.type==="person")return S.members[v]?`<span class="own">${avatar(v)}${esc(S.members[v].name)}</span>`:"";
+  return fieldDisplay(f,v)}
+const PRIO_COL={urgent:"#E5484D",high:"#D9544D",normal:"#868CA0",low:"#3E8BE0"};
 function listHTML(){
-  const tasks=visibleTasks();if(!tasks.length)return `<div class="muted-c">${t("noTasks")}</div>`;
-  const fields=list("fields");const showProj=!S.projectId||S.page==="my";
-  const groups=[];if(S.page==="tasks"&&S.projectId){wfOfProject(S.projectId).stages.forEach(s=>groups.push({name:s.name,color:s.color,items:tasks.filter(x=>wfOf(x).stages[stageIdx(x)].k===s.k)}))}
-  else [["start","#868CA0"],["active","#2F6FEB"],["done","#23935F"]].forEach(([b,c])=>groups.push({name:t("b_"+b),color:c,items:tasks.filter(x=>bucket(x)===b)}));
-  return `<div class="list">${groups.filter(g=>g.items.length).map(g=>`<div class="grp-h"><span class="sdot" style="background:${okColor(g.color)}"></span>${esc(g.name)}<span class="cnt">${nf(g.items.length)}</span></div>
-    <div class="tbl-wrap"><table class="tasks-tbl"><thead><tr><th>${t("title")}</th>${showProj?`<th>${t("project")}</th>`:""}<th>${t("stage")}</th><th>${t("assignees")}</th><th>${t("due")}</th><th>${t("priority")}</th>${canSeeTime()?`<th>${t("timeTracked")}</th>`:""}${fields.map(f=>`<th>${esc(f.name)}</th>`).join("")}</tr></thead><tbody>
-    ${g.items.map(x=>{const p=S.projects[x.projectId];const as=(x.assignees||[]).filter(id=>S.members[id]);const subs=subsOf(x.id);
-      return `<tr class="row" data-task="${esc(x.id)}"><td class="t-title">${esc(x.title)}${subs.length?` <span class="dim" style="font-size:12px">· ${nf(subs.filter(isDone).length)}/${nf(subs.length)}</span>`:""}</td>${showProj?`<td>${esc(p?p.name:"")}</td>`:""}
-      <td>${stageSelect(x,`data-row-stage="${esc(x.id)}"`)}</td>
-      <td><span class="avs" style="margin:0">${as.slice(0,4).map(id=>avatar(id)).join("")||'<span class="dim">—</span>'}</span></td>
-      <td class="num ${isLate(x)?"late":""}">${x.due?fmtDate(x.due):"—"}</td>
-      <td><span class="flag p-${esc(x.priority||"normal")}">${t("pr_"+(x.priority||"normal"))}</span></td>
-      ${canSeeTime()?`<td class="num">${runningTimers(x).length?`<span class="run">${t("running")}</span>`:fmtMin(loggedMin(x))}</td>`:""}
-      ${fields.map(f=>`<td class="num">${fieldDisplay(f,(x.custom||{})[f.id])}</td>`).join("")}</tr>`}).join("")}
-    </tbody></table></div>`).join("")}</div>`;
+  const tasks=visibleTasks();
+  const fields=list("fields");const showProj=!S.projectId||S.page==="my";const tm=canSeeTime();
+  const th=(icon,txt)=>`<th><span class="th">${icon?ic(icon):""}${esc(txt)}</span></th>`;
+  const rows=tasks.map(x=>{const p=S.projects[x.projectId];const as=(x.assignees||[]).filter(id=>S.members[id]);const subs=subsOf(x.id);const stg=stageOf(x);const pr=x.priority||"normal";
+    const owner=as.length?`<span class="own">${avatar(as[0])}${esc(S.members[as[0]].name)}${as.length>1?`<span class="dim">+${nf(as.length-1)}</span>`:""}</span>`:"";
+    return `<tr class="row" data-task="${esc(x.id)}"><td class="t-title"><span class="tt">${esc(x.title)}${subs.length?` <span class="dim" style="font-size:12px">· ${nf(subs.filter(isDone).length)}/${nf(subs.length)}</span>`:""}</span><span class="open-chip">${ic("board")}${L("OPEN","فتح")}</span></td>
+      ${showProj?`<td>${esc(p?p.name:"")}</td>`:""}
+      <td class="c-stage"><span class="stwrap">${pillHTML(stg.name,stg.color,true)}${can("task.edit")?stageSelect(x,`data-row-stage="${esc(x.id)}"`):""}</span></td>
+      <td>${pillHTML(t("pr_"+pr),PRIO_COL[pr]||"#868CA0")}</td>
+      <td>${owner}</td>
+      <td class="${isLate(x)?"late":""}">${x.due?fmtDate(x.due):""}</td>
+      ${tm?`<td class="nm">${runningTimers(x).length?`<span class="run">${t("running")}</span>`:(loggedMin(x)?fmtMin(loggedMin(x)):"")}</td>`:""}
+      ${fields.map(f=>`<td>${fieldCell(f,(x.custom||{})[f.id])}</td>`).join("")}</tr>`}).join("");
+  return `<div class="nt-wrap"><table class="nt"><thead><tr>${th("","Aa "+t("title")).replace('<span class="th">','<span class="th aa">')}${showProj?th("folder",t("project")):""}${th("dots",t("stage"))}${th("flag",t("priority"))}${th("usr",t("assignees"))}${th("cal",t("due"))}${tm?th("clock",t("timeTracked")):""}${fields.map(f=>th(f.type==="number"?"hash":f.type==="date"?"cal":f.type==="person"?"usr":"lst",f.name)).join("")}</tr></thead>
+    <tbody>${rows}</tbody></table>
+    ${tasks.length?"":`<div class="nt-empty">${t("noTasks")}</div>`}
+    ${can("task.create")?`<button class="nt-new" data-act="new-task">${ic("plus")}${t("newTask")}</button>`:""}</div>`;
 }
 
 /* ================= activity ================= */
