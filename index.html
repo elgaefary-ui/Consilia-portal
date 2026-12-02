@@ -462,6 +462,9 @@ td .sel{height:30px;font-size:13px}
 .dr-head{display:flex;align-items:center;gap:8px;padding:12px max(18px,env(safe-area-inset-right,0px)) 12px 18px;border-bottom:1px solid var(--line)}
 [dir="rtl"] .dr-head{padding:12px 18px 12px max(18px,env(safe-area-inset-left,0px))}
 .dr-proj{flex:1;min-width:0;color:var(--muted);font-size:13px;display:flex;gap:6px;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mv-sel{margin-inline-start:auto;height:28px;max-width:170px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);font-size:12px;padding:0 6px}.pj-n{overflow:hidden;text-overflow:ellipsis}
+.nav[data-drop-proj].over,.nav[data-drop-proj].drop-ok{outline:2px dashed var(--accent);outline-offset:-2px;background:var(--accent-soft,#fbe9e0)}
+body.dragging-task .nav[data-drop-proj]{outline:1px dashed var(--line);outline-offset:-2px}
 .dr-proj button{border:0;background:none;color:var(--accent);padding:0;font-weight:500}
 .dr-body{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:20px}
 .dr-title{font-family:var(--f-display);font-size:22px;font-weight:600;border:1px solid transparent;border-radius:8px;padding:4px 6px;margin:-4px -6px;background:none;width:calc(100% + 12px);outline:0}
@@ -624,7 +627,7 @@ clientSpaces:"Spaces this client can see",clientSpacesHint:"Leave all unticked t
 rolesH:"Roles & permissions",rolesIntro:"Owners and Editors of this workspace are always Admins. Everyone else signs in with the email on their card and gets that card's role. People who aren't on the team see the sign-in page and can request access.",
 pm_members:"Manage team & roles",pm_settings:"Workflows & custom fields",pm_project:"Create & delete spaces and projects",pm_taskEdit:"Create & edit tasks",pm_taskDel:"Delete tasks",pm_wiki:"Edit docs",pm_comment:"Comment",pm_time:"Track & see time",pm_all:"See all spaces",
 onlyAssigned:"Only assigned spaces",linkMe:"Link your account on the Team page to see tasks assigned to you.",
-a_created:"created the task",a_stage:"moved it from {a} to {b}",a_assign:"assigned {b}",a_unassign:"removed {b}",a_due:"set the due date to {b}",a_nodue:"cleared the due date",a_priority:"set priority to {b}",a_title:"renamed it to “{b}”",a_comment:"commented",a_time:"logged {b}",a_sub:"added subtask “{b}”",a_field:"updated {a}",a_page:"edited the page",a_moved:"moved it to {b}",
+a_created:"created the task",a_move:"moved it from {a} to {b}",moveTo:"Move to…",moved:"Task moved to {p}",a_stage:"moved it from {a} to {b}",a_assign:"assigned {b}",a_unassign:"removed {b}",a_due:"set the due date to {b}",a_nodue:"cleared the due date",a_priority:"set priority to {b}",a_title:"renamed it to “{b}”",a_comment:"commented",a_time:"logged {b}",a_sub:"added subtask “{b}”",a_field:"updated {a}",a_page:"edited the page",a_moved:"moved it to {b}",
 onTask:"on",feedEmpty:"Activity shows up here as the team works.",today:"Today",yesterday:"Yesterday",back:"Back to",
 boards:"Whiteboards",newBoard:"New whiteboard",untitledBoard:"Untitled whiteboard",deleteBoard:"Delete whiteboard",wbFrame:"Frame",toTask:"Make it a task",taskW:"Task",duplicate:"Duplicate",toFront:"Bring to front",hereNow:"here now",fit:"Fit to screen",pm_board:"Edit whiteboards",
 boardEmptyH:"Start your whiteboard",tplHint:"Pick a template, or close this and use the tools on the left. Double-click anywhere to add a sticky note.",startBlank2:"Start blank",
@@ -674,7 +677,7 @@ clientSpaces:"المساحات التي يراها العميل",clientSpacesHin
 rolesH:"الأدوار والصلاحيات",rolesIntro:"مالك مساحة العمل والمحررون فيها دائمًا بصلاحية مدير النظام. باقي الناس بيدخلوا بالإيميل اللي في الكارت بتاعهم وبياخدوا الدور المحدد فيه. اللي مش ضمن الفريق بيشوف صفحة الدخول ويقدر يطلب دخول.",
 pm_members:"إدارة الفريق والأدوار",pm_settings:"مسارات العمل والحقول",pm_project:"إنشاء وحذف المساحات والمشاريع",pm_taskEdit:"إنشاء وتعديل المهام",pm_taskDel:"حذف المهام",pm_wiki:"تعديل المستندات",pm_comment:"التعليق",pm_time:"تسجيل ورؤية الوقت",pm_all:"رؤية كل المساحات",
 onlyAssigned:"المساحات المحددة فقط",linkMe:"اربط حسابك من صفحة الفريق عشان تشوف المهام المسندة لك.",
-a_created:"أنشأ المهمة",a_stage:"نقلها من {a} إلى {b}",a_assign:"أسندها إلى {b}",a_unassign:"شال {b} منها",a_due:"حدد التسليم {b}",a_nodue:"شال تاريخ التسليم",a_priority:"غيّر الأولوية إلى {b}",a_title:"غيّر الاسم إلى «{b}»",a_comment:"علّق",a_time:"سجّل {b}",a_sub:"أضاف مهمة فرعية «{b}»",a_field:"عدّل {a}",a_page:"عدّل الصفحة",a_moved:"نقلها إلى {b}",
+a_created:"أنشأ المهمة",a_move:"نقلها من {a} إلى {b}",moveTo:"نقل إلى…",moved:"تم نقل المهمة إلى {p}",a_stage:"نقلها من {a} إلى {b}",a_assign:"أسندها إلى {b}",a_unassign:"شال {b} منها",a_due:"حدد التسليم {b}",a_nodue:"شال تاريخ التسليم",a_priority:"غيّر الأولوية إلى {b}",a_title:"غيّر الاسم إلى «{b}»",a_comment:"علّق",a_time:"سجّل {b}",a_sub:"أضاف مهمة فرعية «{b}»",a_field:"عدّل {a}",a_page:"عدّل الصفحة",a_moved:"نقلها إلى {b}",
 onTask:"على",feedEmpty:"النشاط هيظهر هنا مع شغل الفريق.",today:"اليوم",yesterday:"أمس",back:"رجوع إلى",
 boards:"السبورات",newBoard:"سبورة جديدة",untitledBoard:"سبورة بدون عنوان",deleteBoard:"حذف السبورة",wbFrame:"إطار",toTask:"حوّلها لمهمة",taskW:"مهمة",duplicate:"نسخ",toFront:"للأمام",hereNow:"موجودين الآن",fit:"ملاءمة الشاشة",pm_board:"تعديل السبورات",
 boardEmptyH:"ابدأ السبورة",tplHint:"اختار قالب، أو اقفل الرسالة دي واستخدم الأدوات اللي على الجنب. دبل كليك في أي مكان يضيف ورقة ملاحظات.",startBlank2:"ابدأ من الصفر",
@@ -807,6 +810,18 @@ function logAct(taskId,type,a,b){
   const ev={taskId,projectId:tk.projectId||"",title:tk.title||"",uid:S.uid||"",type,a:a==null?"":String(a),b:b==null?"":String(b),at:Date.now()};
   if(DB){DB.collection("activity").doc(newId()).set(ev).catch(()=>{})}
   else{S.mem.acts.push(Object.assign({id:newId()},ev));S.feed=S.mem.acts.slice().sort((x,y)=>y.at-x.at).slice(0,80);if(S.openTask===taskId)S.taskActs=S.mem.acts.filter(e=>e.taskId===taskId);scheduleRender()}
+}
+function moveTask(taskId,pid){
+  const tk=S.tasks[taskId],np=S.projects[pid];if(!tk||!np||tk.projectId===pid||tk.parentId)return;
+  if(!can("task.edit"))return;
+  const op=S.projects[tk.projectId],w=wfOfProject(pid),first=w.stages[0].k;
+  const fix=x=>{const ok=w.stages.some(s=>s.k===x.status);const u={projectId:pid,spaceId:np.spaceId};if(!ok){u.status=first;u.stageAt={[first]:Date.now()}}return u};
+  const from=(S.spaces[op&&op.spaceId]?S.spaces[op.spaceId].name+" / ":"")+(op?op.name:"");
+  const to=(S.spaces[np.spaceId]?S.spaces[np.spaceId].name+" / ":"")+np.name;
+  patch("tasks",taskId,fix(tk));
+  list("tasks").filter(x=>x.parentId===taskId).forEach(x=>patch("tasks",x.id,fix(x)));
+  logAct(taskId,"move",from,to);
+  toast(t("moved").replace("{p}",to));
 }
 function setStage(taskId,k){const tk=S.tasks[taskId];if(!tk||tk.status===k)return;const from=tk.status;patch("tasks",taskId,{status:k,stageAt:{[k]:Date.now()}});logAct(taskId,"stage",from,k)}
 
@@ -1071,7 +1086,7 @@ function sideHTML(){
       ${can("project")?`<button class="icon-btn" data-act="edit-space" data-id="${esc(s.id)}" aria-label="${t("editSpace")}" title="${t("editSpace")}">${ic("edit")}</button>
       <button class="icon-btn" data-act="new-project" data-id="${esc(s.id)}" aria-label="${t("newProject")}" title="${t("newProject")}">${ic("plus")}</button>`:""}</div>`;
     projs.filter(p=>p.spaceId===s.id).forEach(p=>{
-      h+=`<button class="nav ind1 ${S.page==="tasks"&&S.projectId===p.id?"on":""}" data-act="proj" data-id="${esc(p.id)}">${ic("folder")}<span class="nm">${esc(p.name)}</span><span class="cnt">${nf(countFor(p.id))}</span></button>`});
+      h+=`<button class="nav ind1 ${S.page==="tasks"&&S.projectId===p.id?"on":""}" data-act="proj" data-drop-proj="${esc(p.id)}" data-id="${esc(p.id)}">${ic("folder")}<span class="nm">${esc(p.name)}</span><span class="cnt">${nf(countFor(p.id))}</span></button>`});
   });
   h+=`<div class="side-foot">`;
   if(realRole()==="admin"&&!S.readonly)h+=`<label>${t("viewAs")}<select id="view-as"><option value="">${t("viewAsMe")}</option>${ROLES.map(x=>`<option value="${x}" ${S.previewRole===x?"selected":""}>${t("role_"+x)}</option>`).join("")}</select></label>`;
@@ -1208,6 +1223,7 @@ function actText(e,tk){
   const fill=(key,a,b)=>esc(t(key)).replace("{a}",`<b>${esc(a)}</b>`).replace("{b}",`<b>${esc(b)}</b>`);
   switch(e.type){
     case "stage":return fill("a_stage",sn(e.a),sn(e.b));
+    case "move":return fill("a_move",e.a,e.b);
     case "assign":return fill("a_assign","",S.members[e.b]?S.members[e.b].name:t("someone"));
     case "unassign":return fill("a_unassign","",S.members[e.b]?S.members[e.b].name:t("someone"));
     case "due":return e.b?fill("a_due","",fmtDate(e.b)):esc(t("a_nodue"));
@@ -1908,7 +1924,9 @@ function syncDrawer(){
   if(!S.openTask)return;const id=S.openTask;const tk=S.tasks[id];if(!tk){if(allLoaded())closeTask();return}
   const edT=can("task.edit");
   const p=S.projects[tk.projectId],sp=p&&S.spaces[p.spaceId],par=tk.parentId&&S.tasks[tk.parentId];
-  $("#d-proj").innerHTML=par?`<button data-open="${esc(tk.parentId)}">${ic("back","flip")} ${esc(par.title)}</button>`:`<span class="dot" style="background:${okColor(sp&&sp.color)}"></span>${esc(sp?sp.name:"")} / ${esc(p?p.name:"")}`;
+  const mv=(!par&&edT)?`<select id="d-move" class="mv-sel" aria-label="${esc(t("moveTo"))}"><option value="">${esc(t("moveTo"))}</option>${list("spaces").filter(x=>canSeeSpace(x.id)).map(x=>{const ps=list("projects").filter(q=>q.spaceId===x.id&&q.id!==tk.projectId);return ps.length?`<optgroup label="${esc(x.name)}">${ps.map(q=>`<option value="${esc(q.id)}">${esc(q.name)}</option>`).join("")}</optgroup>`:""}).join("")}</select>`:"";
+  const mk=$("#d-proj").dataset.k,nk=(tk.projectId||"")+"|"+(par?par.id:"")+"|"+S.lang+"|"+list("projects").length+"|"+list("spaces").length;
+  if(mk!==nk){$("#d-proj").dataset.k=nk;$("#d-proj").innerHTML=par?`<button data-open="${esc(tk.parentId)}">${ic("back","flip")} ${esc(par.title)}</button>`:`<span class="dot" style="background:${okColor(sp&&sp.color)}"></span><span class="pj-n">${esc(sp?sp.name:"")} / ${esc(p?p.name:"")}</span>${mv}`}
   setVal("d-title",tk.title||"");setVal("d-priority",tk.priority||"normal");setVal("d-due",tk.due||"");setVal("d-start",tk.start||"");setVal("d-est",tk.est===undefined||tk.est===""||tk.est===null?"":tk.est);
   const w=wfOf(tk),ci=stageIdx(tk);$("#d-wfname").textContent="· "+w.name;
   $("#d-stages").innerHTML=w.stages.map((s,i)=>`<li class="${i<ci?"past":i===ci?"cur":"fut"}" style="--c:${okColor(s.color)}"><button data-act="set-stage" data-k="${esc(s.k)}" ${edT?"":"disabled"} aria-current="${i===ci}"><span class="st-dot">${i<ci?ic("check"):""}</span><span class="st-n">${esc(s.name)}</span><span class="st-d">${tk.stageAt&&tk.stageAt[s.k]&&i<=ci?esc(fmtDate(tk.stageAt[s.k])):""}</span></button></li>`).join("");
@@ -2190,6 +2208,7 @@ document.addEventListener("change",e=>{
   if(el.classList.contains("ck")&&el.closest(".editor")){el.parentElement.classList.toggle("done",el.checked);queueSave(el.closest(".editor"));return}
   if(el.id==="view-as"){S.previewRole=el.value;closeTask();scheduleRender();return}
   if(el.id==="m-role"){const cs=$("#m-cs");if(cs)cs.hidden=el.value!=="client";return}
+  if(el.id==="d-move"){const v=el.value;el.value="";if(v)moveTask(S.openTask,v);return}
   if(el.id==="g-zoom"){S.gz=el.value;scheduleRender();return}
   if(el.id==="g-period"){S.gp=el.value;scheduleRender();return}
   if(el.id==="fA"){S.fA=el.value;scheduleRender();return}
@@ -2219,11 +2238,12 @@ document.addEventListener("submit",e=>{
 });
 /* drag & drop */
 let dragId=null;
-document.addEventListener("dragstart",e=>{const c=e.target.closest&&e.target.closest(".card");if(!c||!can("task.edit"))return;dragId=c.dataset.task;c.classList.add("dragging");try{e.dataTransfer.setData("text/plain",dragId);e.dataTransfer.effectAllowed="move"}catch(x){}});
-document.addEventListener("dragend",()=>{document.querySelectorAll(".dragging,.over").forEach(x=>x.classList.remove("dragging","over"));dragId=null});
-document.addEventListener("dragover",e=>{const z=e.target.closest&&e.target.closest("[data-drop],[data-drop-bucket]");if(!z||!dragId)return;e.preventDefault();document.querySelectorAll(".over").forEach(x=>{if(x!==z)x.classList.remove("over")});z.classList.add("over")});
-document.addEventListener("drop",e=>{const z=e.target.closest&&e.target.closest("[data-drop],[data-drop-bucket]");if(!z||!dragId)return;e.preventDefault();const tk=S.tasks[dragId];
-  if(tk){if(z.dataset.drop)setStage(dragId,z.dataset.drop);else{const st=wfOf(tk).stages;const b=z.dataset.dropBucket;if(bucket(tk)!==b)setStage(dragId,b==="start"?st[0].k:b==="done"?st[st.length-1].k:st[Math.min(1,st.length-2)].k)}}
+document.addEventListener("dragstart",e=>{const c=e.target.closest&&e.target.closest(".card");if(!c||!can("task.edit"))return;dragId=c.dataset.task;c.classList.add("dragging");document.body.classList.add("dragging-task");try{e.dataTransfer.setData("text/plain",dragId);e.dataTransfer.effectAllowed="move"}catch(x){}});
+document.addEventListener("dragend",()=>{document.body.classList.remove("dragging-task");document.querySelectorAll(".dragging,.over").forEach(x=>x.classList.remove("dragging","over"));dragId=null});
+document.addEventListener("dragover",e=>{const z=e.target.closest&&e.target.closest("[data-drop],[data-drop-bucket],[data-drop-proj]");if(!z||!dragId)return;e.preventDefault();document.querySelectorAll(".over").forEach(x=>{if(x!==z)x.classList.remove("over")});z.classList.add("over")});
+document.addEventListener("drop",e=>{const z=e.target.closest&&e.target.closest("[data-drop],[data-drop-bucket],[data-drop-proj]");if(!z||!dragId)return;e.preventDefault();const tk=S.tasks[dragId];
+  if(tk&&z.dataset.dropProj){moveTask(dragId,z.dataset.dropProj)}
+  else if(tk){if(z.dataset.drop)setStage(dragId,z.dataset.drop);else{const st=wfOf(tk).stages;const b=z.dataset.dropBucket;if(bucket(tk)!==b)setStage(dragId,b==="start"?st[0].k:b==="done"?st[st.length-1].k:st[Math.min(1,st.length-2)].k)}}
   z.classList.remove("over");dragId=null});
 setInterval(()=>document.querySelectorAll("[data-since]").forEach(e=>{e.textContent=fmtClock(Date.now()-(+e.dataset.since))}),1000);
 window.addEventListener("beforeunload",()=>document.querySelectorAll(".editor").forEach(flush));
