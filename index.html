@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Workroom</title>
+<title>Consilia Agency</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap">
@@ -236,21 +236,38 @@ td .sel{height:30px;font-size:13px}
   background-color:var(--sunk);background-image:radial-gradient(circle,var(--line) 1.1px,transparent 1.3px)}
 .wb-canvas.tool-hand{cursor:grab}
 .wb-canvas.panning{cursor:grabbing}
-.wb-canvas.tool-sticky,.wb-canvas.tool-rect,.wb-canvas.tool-ellipse,.wb-canvas.tool-text,.wb-canvas.tool-frame,.wb-canvas.tool-arrow,.wb-canvas.tool-pen{cursor:crosshair}
+.wb-canvas[class*="tool-"]:not(.tool-select):not(.tool-hand){cursor:crosshair}
 .wb-world{position:absolute;left:0;top:0;transform-origin:0 0}
 .wb-svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:2}
 .wb-svg .hit{fill:none;stroke:transparent;stroke-width:16;pointer-events:stroke;cursor:pointer}
 .wb-svg .halo{fill:none;stroke:var(--accent);stroke-width:9;opacity:.28;stroke-linecap:round;stroke-linejoin:round}
 .wb-item{position:absolute;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
-.wb-tx{width:100%;max-height:100%;overflow:hidden;outline:0;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;padding:12px;line-height:1.35;user-select:text;-webkit-user-select:text}
+.wb-tx{width:100%;max-height:100%;overflow:hidden;outline:0;white-space:pre-wrap;overflow-wrap:anywhere;text-align:var(--al,center);position:relative;padding:12px;line-height:1.35;user-select:text;-webkit-user-select:text}
 .wb-tx[contenteditable=true]{cursor:text;overflow:auto}
 .wb-sticky{background:var(--c);color:#1E1F24;border-radius:3px;font-size:16px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 12px 20px -14px rgba(0,0,0,.35)}
-.wb-rect,.wb-ellipse{border:2.5px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--panel));color:var(--ink);border-radius:10px;font-size:15px}
+.wb-rrect{border-radius:26px!important}
+.wb-rect,.wb-rrect,.wb-ellipse{border:2.5px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--panel));color:var(--ink);border-radius:10px;font-size:15px}
 .wb-ellipse{border-radius:50%}
 .wb-text{color:var(--ink);font-family:var(--f-display);font-weight:600;justify-content:flex-start;align-items:flex-start}
-.wb-text .wb-tx{text-align:start;padding:2px 4px}
+.wb-text .wb-tx{text-align:var(--al,start);padding:2px 4px}
 .wb-frame{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;align-items:flex-start;justify-content:flex-start}
 .wb-frame .wb-tx{position:absolute;bottom:100%;left:0;width:auto;max-width:100%;padding:0 2px 6px;text-align:start;font-weight:600;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-svgshape{border:0!important;background:none!important}
+.wb-shp{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.wb-shp polygon{fill:color-mix(in srgb,var(--c) 14%,var(--panel));stroke:var(--c);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.wb-image{padding:0;background:none}.wb-image .wb-tx{display:none}
+.wb-img{width:100%;height:100%;object-fit:fill;border-radius:3px;pointer-events:none;user-select:none;display:block;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.wb-item.locked::after{content:"🔒";position:absolute;top:-9px;inset-inline-end:-9px;font-size:11px;background:var(--panel);border-radius:50%;width:18px;height:18px;display:grid;place-items:center;box-shadow:0 0 0 1px var(--line)}
+.wb-fly{position:absolute;inset-inline-start:64px;top:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:var(--shadow);z-index:6;display:flex;flex-wrap:wrap;gap:3px;max-width:208px}
+.wb-fly button{width:36px;height:36px;border:0;background:none;border-radius:8px;display:grid;place-items:center;color:var(--ink)}
+.wb-fly button:hover{background:var(--sunk)}.wb-fly button.on{background:var(--accent-soft);color:var(--accent)}
+.wb-fly svg.i{width:20px;height:20px}
+.wb-fly.fly-pen{flex-direction:column;flex-wrap:nowrap;width:210px;max-width:none}.wb-fly .fl-row{display:flex;gap:4px;flex-wrap:wrap}.wb-fly.fly-pen .fl-row button:not(.sw){width:auto;min-width:36px;padding:0 10px;display:inline-flex;gap:6px;align-items:center}
+.wb-fly .sw,.wb-ctx .sw{width:24px;height:24px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}.wb-fly .sw.on{border-color:var(--ink)}
+.wb-hist{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom,0px));inset-inline-start:12px;display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);z-index:5;overflow:hidden}
+.wb-hist button{border:0;background:none;height:34px;width:38px;display:grid;place-items:center;color:var(--ink)}.wb-hist button:hover:not(:disabled){background:var(--sunk)}.wb-hist button:disabled{opacity:.35}.wb-hist svg.i{width:17px;height:17px}
+.wb-ctx .fsv{min-width:22px;text-align:center;font-variant-numeric:tabular-nums;font-size:13px}.wb-ctx select{height:30px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);padding:0 6px}
+.wb-ctx .icon-btn.on{background:var(--accent-soft)}
 .wb-item.sel{outline:2px solid var(--accent);outline-offset:3px}
 .wb-h{position:absolute;right:-9px;bottom:-9px;width:14px;height:14px;background:var(--panel);border:2px solid var(--accent);border-radius:4px;cursor:nwse-resize;z-index:1}
 .wb-tk{position:absolute;top:6px;right:6px;font-size:11px;font-weight:600;background:rgba(255,255,255,.75);color:#1E1F24;border:0;border-radius:6px;padding:1px 7px}
@@ -280,6 +297,46 @@ td .sel{height:30px;font-size:13px}
 .tpl:hover{border-color:var(--accent);background:var(--accent-soft)}
 .tpl span{font-size:12.5px;color:var(--muted)}
 @media (max-width:560px){.tpls{grid-template-columns:1fr}.wb-ctx{top:auto;bottom:calc(58px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 24px)}.wb-tools button{width:32px;height:32px}}
+
+
+/* Word-style docs */
+.wd-sec{flex:1;min-height:0;display:flex;flex-direction:column}
+.wd-ribbon{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line);position:relative;z-index:3}
+.wd-g{display:flex;gap:2px;align-items:center;padding-inline-end:6px;margin-inline-end:2px;border-inline-end:1px solid var(--line)}
+.wd-g:last-child,.wd-g[hidden]{border:0}
+.wd-b{min-width:30px;height:30px;border:0;background:none;border-radius:6px;display:inline-grid;place-items:center;color:var(--ink);padding:0 4px;font-size:13px;cursor:pointer;position:relative}
+.wd-b:hover{background:var(--sunk)}.wd-b.on{background:var(--accent-soft);color:var(--accent)}
+.wd-b svg.i{width:16px;height:16px}
+.wd-ribbon select,.wd-bar select{height:30px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);padding:0 6px;max-width:140px}
+.wd-col{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:1px}
+.wd-col .A{font-weight:700;font-size:14px;line-height:14px}.wd-col .A.hl{background:#FFE58A;color:#000;padding:0 2px;border-radius:2px;font-size:11px}
+.wd-col i{display:block;width:16px;height:3px;border-radius:2px}
+.wd-col input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.wd-desk{flex:1;min-height:0;overflow:auto;background:var(--sunk);padding:22px 12px 60px}
+.wd-paper{direction:inherit;background:#fff;color:#1b1d23;width:794px;max-width:100%;min-height:1123px;margin:0 auto;padding:72px 80px;box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,.25),0 12px 40px -18px rgba(0,0,0,.45);outline:0;
+  font-family:'IBM Plex Sans Arabic',Arial,Tahoma,sans-serif;font-size:16px;line-height:1.55;overflow-wrap:anywhere;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 1121px,#d7dae2 1121px,#d7dae2 1123px)}
+.wd-paper:focus{outline:0}
+.wd-paper p{margin:0 0 .6em}.wd-paper h1{font-size:2em;margin:.6em 0 .3em;font-family:inherit}.wd-paper h2{font-size:1.5em;margin:.6em 0 .3em;font-family:inherit}.wd-paper h3{font-size:1.2em;margin:.6em 0 .3em;font-family:inherit}
+.wd-paper blockquote{margin:.6em 0;padding:.2em 1em;border-inline-start:4px solid #c9ced8;color:#4a4f5c}
+.wd-paper pre{background:#f1f2f5;border-radius:6px;padding:10px 12px;font-family:'Courier New',monospace;white-space:pre-wrap;direction:ltr;text-align:left}
+.wd-paper ul,.wd-paper ol{margin:.3em 0 .6em;padding-inline-start:1.8em}
+.wd-paper table{border-collapse:collapse;max-width:100%;margin:.4em 0}.wd-paper td,.wd-paper th{border:1px solid #9aa0ad;padding:6px 8px;vertical-align:top}
+.wd-paper img{max-width:100%;height:auto}.wd-paper a{color:#1d5fd1}.wd-paper hr{border:0;border-top:1px solid #aab0bd;margin:1em 0}
+.wd-paper .wd-pb{border-top:2px dashed #b3b8c4;margin:1.2em 0;height:0}
+.wd-paper td:focus-within{background:#f5f8ff}
+.wd-bar{display:flex;gap:8px;align-items:center;padding:6px 12px;border-top:1px solid var(--line);background:var(--panel);font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.wd-bar .sp{flex:1}
+.wd-kids{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 12px;border-top:1px solid var(--line);background:var(--panel);font-size:13px}
+.wd-kids button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:3px 9px;display:inline-flex;gap:6px;align-items:center}
+.wd-grid{position:fixed;z-index:90;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:10px}
+.wd-grid .cells{display:grid;grid-template-columns:repeat(8,20px);gap:3px}
+.wd-grid i{width:20px;height:20px;border:1px solid var(--line);border-radius:3px;display:block;cursor:pointer}.wd-grid i.on{background:var(--accent-soft);border-color:var(--accent)}
+.wd-grid .lab{text-align:center;margin-top:6px;font-size:12px;color:var(--muted)}
+@media (max-width:700px){.wd-paper{padding:28px 20px;min-height:600px}.wd-desk{padding:10px 0 40px}}
+@media print{@page{margin:16mm}body *{visibility:hidden!important}#wd-paper,#wd-paper *{visibility:visible!important}
+  #wd-paper{position:absolute;left:0;top:0;width:100%!important;zoom:1!important;box-shadow:none!important;padding:0!important;background:#fff!important;min-height:0!important}}
+.brand b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
 
 /* Sign-in gate */
 #gate{position:fixed;inset:0;z-index:80;overflow:auto;background:var(--bg);display:grid;place-items:center;padding-block:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
@@ -497,20 +554,20 @@ boardEmptyH:"Start your whiteboard",tplHint:"Pick a template, or close this and 
 tpl_brainstorm:"Brainstorm",tpl_journey:"Customer journey",tpl_retro:"Project retro",tpl_mood:"Moodboard",
 tplD_brainstorm:"A main idea with six branches",tplD_journey:"Five stages from awareness to loyalty",tplD_retro:"Went well, to improve, action items",tplD_mood:"Frames for colour, type, imagery and tone",
 tool_select:"Select",tool_hand:"Pan",tool_sticky:"Sticky note",tool_rect:"Rectangle",tool_ellipse:"Ellipse",tool_text:"Text",tool_arrow:"Connector",tool_pen:"Pen",tool_frame:"Frame",
-gTitle:"Sign in to Workroom",gSub:"Your agency workspace for tasks, docs and whiteboards.",gWelcome:"Welcome back",gOpen:"Open workspace",gSignedAs:"Signed in with your Claude account",
+gTitle:"Sign in to Consilia Agency",gSub:"Your agency workspace for tasks, docs and whiteboards.",gWelcome:"Welcome back",gOpen:"Open workspace",gSignedAs:"Signed in with your Claude account",
 gDemoH:"Choose who to sign in as",gDemoP:"Preview mode. Each person opens the workspace with their own role and permissions.",gOwner:"Workspace owner",
 gReqH:"Request access",gReqP:"You're signed in, but this email isn't on the team yet. Send a request and an admin will add you with the right role.",gName:"Your name",gEmail:"Work email",gSend:"Send request",
 gPendH:"Request sent",gPendP:"An admin will review it. This page opens the workspace for you as soon as you're approved.",gCancel:"Cancel request",
-gOutH:"Sign in to Claude first",gOutP:"Workroom uses your Claude account to know who you are. Sign in to Claude, then open this link again.",
+gOutH:"Sign in to Claude first",gOutP:"Consilia Agency uses your Claude account to know who you are. Sign in to Claude, then open this link again.",
 gNoWriteH:"You need access",gNoWriteP:"This workspace was shared with you as view-only. Ask the owner to give you Contributor access, then reload.",
 gNote:"No separate password. You sign in with the Claude account the workspace was shared with.",emailBad:"Enter a valid email.",exit:"Sign out",
-email:"Email",emailHint:"The email this person uses for their Claude account. When they open Workroom with it, their role applies automatically.",
+email:"Email",emailHint:"The email this person uses for their Claude account. When they open Consilia Agency with it, their role applies automatically.",
 requestsH:"Access requests",approve:"Approve",decline:"Decline",matchesInvite:"Matches invited member",noRequests:"No pending requests.",as:"as",
 authSignIn:"Sign in",authSignUp:"Create account",authForgot:"Forgot password?",authPassword:"Password",authPassword2:"Confirm password",
 authNoAcc:"New here? Create an account",authHaveAcc:"Already have an account? Sign in",authBack:"Back to sign in",authSendReset:"Send reset link",
 authResetSent:"Check your email for a link to set a new password.",authConfirm:"Check your email to confirm your account, then sign in.",
 authBad:"Wrong email or password.",authPwShort:"Password must be at least 8 characters.",authPwMatch:"Passwords don't match.",
-authSetPwH:"Set your password",authSetPwP:"Choose a password for your Workroom account.",authSave:"Save password",authFail:"Something went wrong. Try again.",
+authSetPwH:"Set your password",authSetPwP:"Choose a password for your Consilia Agency account.",authSave:"Save password",authFail:"Something went wrong. Try again.",
 authSignUpH:"Create your account",authSignUpP:"After you sign up, an admin approves you and gives you a role.",authForgotH:"Reset your password",authForgotP:"Enter your email and we'll send you a reset link.",
 gNoteSb:"Admins invite people by email from the Team page. Each person's role controls what they can see and do.",
 inviteSent:"Invite email sent",sendInvite:"Send invite",inviteLinked:"This email already has an account. It is now linked to this member with their role.",inviteFail:"Member saved, but the invite email couldn't be sent."},
@@ -547,20 +604,20 @@ boardEmptyH:"ابدأ السبورة",tplHint:"اختار قالب، أو اقف
 tpl_brainstorm:"عصف ذهني",tpl_journey:"رحلة العميل",tpl_retro:"مراجعة المشروع",tpl_mood:"لوحة إلهام",
 tplD_brainstorm:"فكرة أساسية وستة فروع",tplD_journey:"خمس مراحل من الوعي للولاء",tplD_retro:"اللي مشي كويس، اللي يتحسن، الخطوات الجاية",tplD_mood:"إطارات للألوان والخطوط والصور والنبرة",
 tool_select:"تحديد",tool_hand:"تحريك",tool_sticky:"ورقة ملاحظات",tool_rect:"مستطيل",tool_ellipse:"دائرة",tool_text:"نص",tool_arrow:"سهم ربط",tool_pen:"قلم",tool_frame:"إطار",
-gTitle:"تسجيل الدخول إلى Workroom",gSub:"مساحة عمل الوكالة للمهام والمستندات والسبورات.",gWelcome:"أهلًا بيك تاني",gOpen:"ادخل مساحة العمل",gSignedAs:"داخل بحسابك على Claude",
+gTitle:"تسجيل الدخول إلى Consilia Agency",gSub:"مساحة عمل الوكالة للمهام والمستندات والسبورات.",gWelcome:"أهلًا بيك تاني",gOpen:"ادخل مساحة العمل",gSignedAs:"داخل بحسابك على Claude",
 gDemoH:"اختار هتدخل باسم مين",gDemoP:"وضع المعاينة. كل شخص بيدخل بدوره وصلاحياته.",gOwner:"مالك مساحة العمل",
 gReqH:"طلب دخول",gReqP:"إنت مسجّل دخول، بس الإيميل ده لسه مش ضمن الفريق. ابعت طلب وواحد من المديرين هيضيفك بالدور المناسب.",gName:"اسمك",gEmail:"إيميل الشغل",gSend:"إرسال الطلب",
 gPendH:"تم إرسال الطلب",gPendP:"مدير هيراجع الطلب. الصفحة دي هتفتحلك مساحة العمل أول ما تتم الموافقة.",gCancel:"إلغاء الطلب",
-gOutH:"سجّل دخولك على Claude الأول",gOutP:"Workroom بيستخدم حسابك على Claude عشان يعرف إنت مين. سجّل دخول على Claude وافتح اللينك تاني.",
+gOutH:"سجّل دخولك على Claude الأول",gOutP:"Consilia Agency بيستخدم حسابك على Claude عشان يعرف إنت مين. سجّل دخول على Claude وافتح اللينك تاني.",
 gNoWriteH:"محتاج صلاحية",gNoWriteP:"مساحة العمل دي متشاركة معاك للمشاهدة بس. اطلب من المالك صلاحية Contributor وبعدين حدّث الصفحة.",
 gNote:"مفيش باسورد منفصل. الدخول بحساب Claude اللي اتشاركت معاه مساحة العمل.",emailBad:"اكتب إيميل صحيح.",exit:"تسجيل خروج",
-email:"الإيميل",emailHint:"الإيميل اللي الشخص ده بيستخدمه في حسابه على Claude. لما يفتح Workroom بيه، دوره بيتطبق تلقائيًا.",
+email:"الإيميل",emailHint:"الإيميل اللي الشخص ده بيستخدمه في حسابه على Claude. لما يفتح Consilia Agency بيه، دوره بيتطبق تلقائيًا.",
 requestsH:"طلبات الدخول",approve:"موافقة",decline:"رفض",matchesInvite:"مطابق لعضو مُضاف",noRequests:"لا توجد طلبات.",as:"بدور",
 authSignIn:"تسجيل الدخول",authSignUp:"إنشاء حساب",authForgot:"نسيت الباسورد؟",authPassword:"الباسورد",authPassword2:"تأكيد الباسورد",
 authNoAcc:"جديد هنا؟ أنشئ حساب",authHaveAcc:"عندك حساب؟ سجّل دخول",authBack:"رجوع لتسجيل الدخول",authSendReset:"إرسال لينك التغيير",
 authResetSent:"راجع إيميلك، هتلاقي لينك تعمل بيه باسورد جديد.",authConfirm:"راجع إيميلك وأكّد الحساب، وبعدين سجّل دخول.",
 authBad:"الإيميل أو الباسورد غلط.",authPwShort:"الباسورد لازم يكون 8 حروف على الأقل.",authPwMatch:"الباسوردين مش متطابقين.",
-authSetPwH:"اعمل الباسورد بتاعك",authSetPwP:"اختار باسورد لحسابك على Workroom.",authSave:"حفظ الباسورد",authFail:"حصلت مشكلة. جرّب تاني.",
+authSetPwH:"اعمل الباسورد بتاعك",authSetPwP:"اختار باسورد لحسابك على Consilia Agency.",authSave:"حفظ الباسورد",authFail:"حصلت مشكلة. جرّب تاني.",
 authSignUpH:"إنشاء حسابك",authSignUpP:"بعد ما تسجّل، مدير هيوافق عليك ويحددلك دورك.",authForgotH:"تغيير الباسورد",authForgotP:"اكتب إيميلك وهنبعتلك لينك تغيّر بيه الباسورد.",
 gNoteSb:"المديرين بيضيفوا الناس بالإيميل من صفحة الفريق. دور كل شخص بيحدد هو يشوف ويعمل إيه.",
 inviteSent:"تم إرسال إيميل الدعوة",sendInvite:"إرسال دعوة",inviteLinked:"الإيميل ده عنده حساب بالفعل، واتربط بالعضو ده بدوره.",inviteFail:"العضو اتحفظ، بس إيميل الدعوة ما اتبعتش."}
@@ -725,7 +782,7 @@ async function applyTemplate(){if(!can("project"))return;const D=templateData();
 let rq=0;function scheduleRender(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})}
 function saveFocus(){const a=document.activeElement;if(!a||!a.id||!$("#main").contains(a))return null;return {id:a.id,s:a.selectionStart,e:a.selectionEnd}}
 function restoreFocus(f){if(!f)return;const el=document.getElementById(f.id);if(!el)return;el.focus();try{if(f.s!=null)el.setSelectionRange(f.s,f.e)}catch(e){}}
-function mainBusy(){const a=document.activeElement;const m=$("#main");if(!a||!m.contains(a))return false;return !!(a.closest(".editor")||a.id==="doc-title")}
+function mainBusy(){const a=document.activeElement;const m=$("#main");if(!a||!m.contains(a))return false;return !!(a.closest(".editor,.wd-paper,.wd-ribbon")||a.id==="doc-title"||a.id==="wb-title")}
 function gateState(){if(S.mode==="demo")return "demo";if(S.backend==="sb"){if(S.authView==="setpw"&&S.uid)return "setpw";if(!S.uid)return S.mode==="loading"?"loading":"login"}if(S.mode==="loading"||!allLoaded())return "loading";if(!S.uid)return "signedout";if(realRole()!=="none")return "ok";if(S.requests[S.uid])return "pending";if(S.readonly)return "nowrite";return "request"}
 function meIdHTML(){const me=S.me||{};const img=/^(https:|data:image\/|\/)/.test(me.avatarUrl||"")?`<img src="${esc(me.avatarUrl)}" alt="">`:`<span class="av" style="background:${okColor(me.color)}">${esc(initials(me.name||"?"))}</span>`;
   return `<div class="g-id">${img}<div><b>${esc(me.name||t("you"))}</b><small>${esc(S.myEmail||t("gSignedAs"))}</small></div>${realRole()!=="none"?`<span class="role-badge role-${realRole()}">${t("role_"+realRole())}</span>`:""}</div>`}
@@ -760,7 +817,7 @@ function gateHTML(st){
     <form id="g-form" class="g-list" novalidate><label class="fl">${t("gName")}<input id="g-name" maxlength="60" value="${esc((S.me&&S.me.name)||"")}" autocomplete="name"></label>
     <label class="fl">${t("gEmail")}<input id="g-email" type="email" maxlength="120" dir="ltr" value="${esc(S.myEmail||"")}" autocomplete="email"></label><div class="err" id="g-err"></div>
     <button class="btn primary" type="submit">${t("gSend")}</button></form>`;
-  return `<div class="g-wrap"><div class="g-top"><span class="mark">W</span><b>Workroom</b><button class="btn sm" data-act="lang">${ic("globe")}${t("lang")}</button></div>
+  return `<div class="g-wrap"><div class="g-top"><span class="mark">C</span><b>Consilia Agency</b><button class="btn sm" data-act="lang">${ic("globe")}${t("lang")}</button></div>
     <div class="g-card">${st==="demo"||st==="loading"?"":`<span class="role-badge" style="align-self:flex-start">${t("gTitle")}</span>`}${body}</div><div class="g-note">${S.backend==="sb"?t("gNoteSb"):t("gNote")}</div></div>`;
 }
 function renderGate(){
@@ -796,7 +853,7 @@ function countFor(pid){return Object.values(S.tasks).filter(x=>x.projectId===pid
 function sideHTML(){
   const r=role();const mm=myMember();
   const myOpen=mm?Object.values(S.tasks).filter(x=>(x.assignees||[]).includes(mm.id)&&!isDone(x)).length:0;
-  let h=`<div class="brand"><span class="mark">W</span><b>Workroom</b><span class="role-badge role-${r}">${t("role_"+r)}</span></div>
+  let h=`<div class="brand"><span class="mark">C</span><b>Consilia Agency</b><span class="role-badge role-${r}">${t("role_"+r)}</span></div>
   <button class="nav ${S.page==="tasks"&&!S.projectId?"on":""}" data-act="all">${ic("all")}<span>${t("allTasks")}</span></button>
   <button class="nav ${S.page==="my"?"on":""}" data-act="my">${ic("me")}<span>${t("myTasks")}</span>${mm?`<span class="cnt">${nf(myOpen)}</span>`:""}</button>
   <button class="nav ${S.page==="activity"?"on":""}" data-act="activity">${ic("pulse")}<span>${t("activity")}</span></button>
@@ -844,12 +901,12 @@ function mainHTML(){
   if(S.page==="board")return boardPageHTML();
   const proj=S.page==="tasks"&&S.projectId&&S.projects[S.projectId];const space=proj&&S.spaces[proj.spaceId];
   let crumb,actions="";
-  if(S.page==="team"){crumb=`<small>Workroom</small><h1>${t("team")}</h1>`;if(can("members"))actions=`<button class="btn primary" data-act="new-member">${ic("plus")}<span class="lbl">${t("addMember")}</span></button>`}
-  else if(S.page==="settings"){crumb=`<small>Workroom</small><h1>${t("settings")}</h1>`}
-  else if(S.page==="activity"){crumb=`<small>Workroom</small><h1>${t("activity")}</h1>`}
+  if(S.page==="team"){crumb=`<small>Consilia Agency</small><h1>${t("team")}</h1>`;if(can("members"))actions=`<button class="btn primary" data-act="new-member">${ic("plus")}<span class="lbl">${t("addMember")}</span></button>`}
+  else if(S.page==="settings"){crumb=`<small>Consilia Agency</small><h1>${t("settings")}</h1>`}
+  else if(S.page==="activity"){crumb=`<small>Consilia Agency</small><h1>${t("activity")}</h1>`}
   else{
     crumb=proj?`<small><span class="dot" style="background:${okColor(space&&space.color)}"></span>${esc(space?space.name:"")} · ${esc(wfOfProject(proj.id).name)}</small><h1>${esc(proj.name)}</h1>`
-      :S.page==="my"?`<small>Workroom</small><h1>${t("myTasks")}</h1>`:`<small>${t("everything")}</small><h1>${t("allTasks")}</h1>`;
+      :S.page==="my"?`<small>Consilia Agency</small><h1>${t("myTasks")}</h1>`:`<small>${t("everything")}</small><h1>${t("allTasks")}</h1>`;
     actions=`${proj&&can("project")?`<button class="btn" data-act="edit-project" data-id="${esc(proj.id)}">${ic("edit")}<span class="lbl">${t("edit")}</span></button>`:""}${can("task.create")?`<button class="btn primary" data-act="new-task">${ic("plus")}<span class="lbl">${t("newTask")}</span></button>`:""}`;
   }
   let h=`<header class="top"><button class="icon-btn menu-btn" data-act="toggle-side" aria-label="${t("menu")}">${ic("menu")}</button><div class="crumb">${crumb}</div><div class="top-actions">${actions}</div></header>`;
@@ -1041,24 +1098,177 @@ function docHTML(){
   const p=S.pages[S.docId];if(!p)return "";
   const parent=p.parentId&&S.pages[p.parentId];const kids=list("pages").filter(x=>x.parentId===S.docId);const ed=can("wiki.edit");
   return `<header class="top"><button class="icon-btn menu-btn" data-act="toggle-side" aria-label="${t("menu")}">${ic("menu")}</button>
-    <div class="crumb"><small>${ic("doc")}${t("docs")}${parent?` / ${esc(parent.title||t("untitled"))}`:""}</small></div>
+    <div class="crumb"><small>${ic("doc")}${t("docs")}${parent?` / ${esc(parent.title||t("untitled"))}`:""}${p.updatedAt?` · ${t("lastEdit")} ${esc(ago(p.updatedAt))}${p.updatedBy?` ${t("by")} <span data-uid="${esc(p.updatedBy)}"></span>`:""}`:""}</small>
+      <input id="doc-title" class="wb-title" value="${esc(p.title||"")}" placeholder="${t("untitled")}" ${ed?"":"readonly"} aria-label="${t("title")}"></div>
     <div class="top-actions">${ed&&!p.parentId?`<button class="btn sm" data-act="new-page" data-parent="${esc(S.docId)}">${ic("plus")}<span class="lbl">${t("addSubpage")}</span></button>`:""}
     ${can("wiki.delete")?`<button class="btn danger sm" data-act="arm" data-do="del-page" data-id="${esc(S.docId)}">${t("deletePage")}</button>`:""}</div></header>
     ${banner()}
-    <section class="view"><div class="doc">
-      <input id="doc-title" class="doc-title" value="${esc(p.title||"")}" placeholder="${t("untitled")}" ${ed?"":"readonly"} aria-label="${t("title")}">
-      <div class="doc-meta">${p.updatedAt?`${t("lastEdit")} ${esc(ago(p.updatedAt))}${p.updatedBy?` ${t("by")} <span data-uid="${esc(p.updatedBy)}"></span>`:""}`:""}</div>
-      <div id="doc-editor"></div>
-      ${ed?`<div class="ed-hint">${t("pageHint")}</div>`:""}
-      ${kids.length?`<div class="subpages"><div class="grp-title">${t("subpagesH")}</div>${kids.map(k=>`<button data-act="doc" data-id="${esc(k.id)}">${ic("doc")}${esc(k.title||t("untitled"))}</button>`).join("")}</div>`:""}
-    </div></section>`;
+    <section class="wd-sec">${ed?wdRibbon():""}<div class="wd-desk" id="doc-editor"></div>
+      ${kids.length?`<div class="wd-kids"><b>${t("subpagesH")}</b>${kids.map(k=>`<button data-act="doc" data-id="${esc(k.id)}">${ic("doc")}${esc(k.title||t("untitled"))}</button>`).join("")}</div>`:""}
+      ${wdBar()}</section>`;
 }
 function afterMain(){
   if(S.page==="board")wbMount();
-  if(S.page==="doc"&&S.pages[S.docId]){mountEditor($("#doc-editor"),"page:"+S.docId,S.pages[S.docId].blocks,can("wiki.edit"))}
+  if(S.page==="doc"&&S.pages[S.docId]){wdMount();wdCount()}
   fillNames($("#main"));
 }
-function syncDocEditor(){const p=S.pages[S.docId];if(!p)return;const box=$("#doc-editor");if(box)maybeRemount(box,"page:"+S.docId,p.blocks,can("wiki.edit"))}
+function syncDocEditor(){wdSync()}
+
+/* ================= Word-style documents ================= */
+Object.assign(I,{
+  alL:'<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>',alC:'<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>',alR:'<path d="M4 6h16M10 10h10M4 14h16M10 18h10"/>',alJ:'<path d="M4 6h16M4 10h16M4 14h16M4 18h16"/>',
+  indent:'<path d="M4 6h16M12 10h8M12 14h8M4 18h16M4 9l4 3-4 3z"/>',outdent:'<path d="M4 6h16M12 10h8M12 14h8M4 18h16M8 9l-4 3 4 3z"/>',
+  image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/>',table:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/>',
+  undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',redo:'<path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/>',
+  print:'<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7"/>',
+  dl:'<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>',hr:'<path d="M4 12h16"/>',clear:'<path d="M5 5h14M12 5v14M8 19h8M4 4l16 16"/>',pb:'<path d="M4 8h16M4 16h16" stroke-dasharray="3 3"/><path d="M12 10v4"/>',
+  rtl:'<path d="M13 4h5M13 4a4 4 0 0 0 0 8h1M18 4v16M14 4v16M6 16l-3 3 3 3M3 19h9"/>',ltr:'<path d="M13 4h5M13 4a4 4 0 0 0 0 8h1M18 4v16M14 4v16M5 16l3 3-3 3M8 19h-5"/>'});
+const WD={timer:0,pending:false,range:null,stored:"",zoom:100};
+const WD_TAGS=new Set("P DIV BR SPAN B STRONG I EM U S STRIKE DEL SUB SUP H1 H2 H3 H4 H5 H6 UL OL LI BLOCKQUOTE A HR TABLE THEAD TBODY TFOOT TR TD TH COLGROUP COL IMG PRE CODE".split(" "));
+const WD_DROP=new Set("SCRIPT STYLE IFRAME OBJECT EMBED NOSCRIPT SVG MATH LINK META TEMPLATE FORM INPUT BUTTON TEXTAREA SELECT AUDIO VIDEO CANVAS HEAD TITLE".split(" "));
+const WD_CSS=new Set("color background-color font-size font-family font-weight font-style text-decoration text-decoration-line text-align line-height margin margin-left margin-right margin-top margin-bottom padding padding-left padding-right padding-top padding-bottom width height min-width border border-top border-bottom border-left border-right border-collapse border-color border-width border-style vertical-align direction text-indent list-style-type page-break-after".split(" "));
+function wdStyle(v){const out=[];String(v||"").split(";").forEach(d=>{const i=d.indexOf(":");if(i<1)return;const k=d.slice(0,i).trim().toLowerCase(),val=d.slice(i+1).trim();
+  if(!WD_CSS.has(k)||!val||val.length>160||/url\s*\(|expression|javascript|@import|[<>{}\\]/i.test(val))return;out.push(k+":"+val)});return out.join(";")}
+function wdWalk(src,dst){
+  src.childNodes.forEach(n=>{
+    if(n.nodeType===3){dst.appendChild(document.createTextNode(n.nodeValue));return}
+    if(n.nodeType!==1)return;const tag=n.tagName.toUpperCase();
+    if(WD_DROP.has(tag))return;
+    if(!WD_TAGS.has(tag)){wdWalk(n,dst);return}
+    const el=document.createElement(tag.toLowerCase());
+    const st=wdStyle(n.getAttribute("style"));if(st)el.setAttribute("style",st);
+    const dir=n.getAttribute("dir");if(dir==="rtl"||dir==="ltr")el.setAttribute("dir",dir);
+    if(tag==="DIV"&&n.getAttribute("class")==="wd-pb")el.className="wd-pb";
+    if(tag==="A"){const h=(n.getAttribute("href")||"").trim();if(/^(https?:|mailto:)/i.test(h)){el.setAttribute("href",h);el.setAttribute("target","_blank");el.setAttribute("rel","noopener noreferrer")}}
+    if(tag==="IMG"){const s=(n.getAttribute("src")||"").trim();if(!(/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(s)||/^https:\/\//i.test(s)))return;el.setAttribute("src",s);const al=n.getAttribute("alt");if(al)el.setAttribute("alt",al.slice(0,200));["width","height"].forEach(a=>{const v=n.getAttribute(a);if(/^\d{1,4}$/.test(v||""))el.setAttribute(a,v)})}
+    if(tag==="TD"||tag==="TH"){["colspan","rowspan"].forEach(a=>{const v=n.getAttribute(a);if(/^\d{1,2}$/.test(v||""))el.setAttribute(a,v)})}
+    if(tag==="HR"||tag==="BR"||tag==="IMG"||tag==="COL"){dst.appendChild(el);return}
+    wdWalk(n,el);dst.appendChild(el)})}
+function wdClean(html){const d=new DOMParser().parseFromString("<!doctype html><body>"+String(html||""),"text/html");const out=document.createElement("div");wdWalk(d.body,out);return out.innerHTML}
+function wdFromBlocks(bl){let h="",open="";const close=()=>{if(open){h+="</"+open+">";open=""}};
+  (Array.isArray(bl)?bl:[]).forEach(b=>{const x=esc(b.text||"")||"<br>";const ty=b.type;
+    if(ty==="bullet"||ty==="num"){const tg=ty==="bullet"?"ul":"ol";if(open!==tg){close();h+="<"+tg+">";open=tg}h+="<li>"+x+"</li>";return}
+    close();
+    if(ty==="h1")h+="<h1>"+x+"</h1>";else if(ty==="h2")h+="<h2>"+x+"</h2>";else if(ty==="quote"||ty==="callout")h+="<blockquote>"+x+"</blockquote>";
+    else if(ty==="todo")h+="<p>"+(b.checked?"☑ ":"☐ ")+x+"</p>";else if(ty==="divider")h+="<hr>";else h+="<p>"+x+"</p>"});
+  close();return h||"<p><br></p>"}
+function wdPageHTML(p){return typeof p.html==="string"?p.html:wdFromBlocks(p.blocks)}
+function wdImgData(file,max){return new Promise((res,rej)=>{if(!/^image\/(png|jpe?g|gif|webp)$/.test(file.type||""))return rej(new Error("type"));
+  const fr=new FileReader();fr.onerror=()=>rej(new Error("read"));fr.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error("img"));im.onload=()=>{
+    const k=Math.min(1,(max||1400)/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+    const x=c.getContext("2d");const png=file.type==="image/png"||file.type==="image/gif"||file.type==="image/webp";if(!png){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);
+    let u=png?c.toDataURL("image/png"):c.toDataURL("image/jpeg",0.82);if(u.length>650000)u=c.toDataURL("image/jpeg",0.7);
+    if(u.length>900000)return rej(new Error("big"));res({url:u,w:c.width,h:c.height})};im.src=fr.result};fr.readAsDataURL(file)})}
+const WD_FONTS=["Arial","Tahoma","Verdana","Georgia","Times New Roman","Courier New","Trebuchet MS","IBM Plex Sans Arabic","Readex Pro"];
+const WD_SIZES=[8,9,10,11,12,14,16,18,20,24,28,32,36,48,72];
+function wdRibbon(){
+  const b=(act,icon,tip,extra)=>`<button type="button" class="wd-b" data-wd="${act}" title="${esc(tip)}" aria-label="${esc(tip)}" ${extra||""}>${icon}</button>`;
+  const g=x=>`<span class="wd-g">${x}</span>`;
+  return `<div class="wd-ribbon" id="wd-ribbon">
+    ${g(b("undo",ic("undo"),L("Undo (Ctrl+Z)","تراجع (Ctrl+Z)"))+b("redo",ic("redo"),L("Redo (Ctrl+Y)","إعادة (Ctrl+Y)")))}
+    ${g(`<select id="wd-style" data-wdsel="style" aria-label="${L("Style","النمط")}"><option value="p">${L("Normal","عادي")}</option><option value="h1">${L("Heading 1","عنوان 1")}</option><option value="h2">${L("Heading 2","عنوان 2")}</option><option value="h3">${L("Heading 3","عنوان 3")}</option><option value="blockquote">${L("Quote","اقتباس")}</option><option value="pre">${L("Code","كود")}</option></select>
+      <select id="wd-font" data-wdsel="font" aria-label="${L("Font","الخط")}">${WD_FONTS.map(f=>`<option value="${f}" style="font-family:'${f}'">${f}</option>`).join("")}</select>
+      <select id="wd-size" data-wdsel="size" aria-label="${L("Size","الحجم")}">${WD_SIZES.map(s=>`<option value="${s}" ${s===12?"selected":""}>${s}</option>`).join("")}</select>`)}
+    ${g(b("bold","<b>B</b>",L("Bold (Ctrl+B)","عريض (Ctrl+B)"))+b("italic","<i>I</i>",L("Italic (Ctrl+I)","مائل (Ctrl+I)"))+b("underline","<u>U</u>",L("Underline (Ctrl+U)","تسطير (Ctrl+U)"))+b("strikeThrough","<s>S</s>",L("Strikethrough","يتوسطه خط"))+b("subscript","x<sub>2</sub>",L("Subscript","منخفض"))+b("superscript","x<sup>2</sup>",L("Superscript","مرتفع")))}
+    ${g(`<label class="wd-b wd-col" title="${L("Text color","لون الخط")}"><span class="A">A</span><i id="wd-fc" style="background:#000"></i><input type="color" data-wdcolor="foreColor" value="#000000"></label>
+      <label class="wd-b wd-col" title="${L("Highlight","تظليل")}"><span class="A hl">ab</span><i id="wd-bc" style="background:#FFE58A"></i><input type="color" data-wdcolor="hiliteColor" value="#FFE58A"></label>`)}
+    ${g(b("justifyLeft",ic("alL"),L("Align left","محاذاة لليسار"))+b("justifyCenter",ic("alC"),L("Center","توسيط"))+b("justifyRight",ic("alR"),L("Align right","محاذاة لليمين"))+b("justifyFull",ic("alJ"),L("Justify","ضبط")))}
+    ${g(b("dirLtr",ic("ltr"),L("Left-to-right","اتجاه من اليسار"))+b("dirRtl",ic("rtl"),L("Right-to-left","اتجاه من اليمين"))+`<select id="wd-lh" data-wdsel="lh" aria-label="${L("Line spacing","تباعد الأسطر")}"><option value="">↕</option>${["1","1.15","1.5","2","2.5"].map(x=>`<option value="${x}">${x}</option>`).join("")}</select>`)}
+    ${g(b("insertUnorderedList",ic("list"),L("Bullets","نقاط"))+b("insertOrderedList","<b>1.</b>",L("Numbering","ترقيم"))+b("outdent",ic("outdent"),L("Decrease indent","تقليل المسافة"))+b("indent",ic("indent"),L("Increase indent","زيادة المسافة")))}
+    ${g(b("link",ic("link"),L("Link","رابط"))+b("table",ic("table"),L("Table","جدول"))+b("image",ic("image"),L("Image","صورة"))+b("hr",ic("hr"),L("Divider line","خط فاصل"))+b("pb",ic("pb"),L("Page break","فاصل صفحة"))+b("removeFormat",ic("clear"),L("Clear formatting","مسح التنسيق")))}
+    <span class="wd-g wd-tbl" id="wd-tbl" hidden>${b("rowA","＋"+L("Row","صف"),L("Add row below","إضافة صف تحت"),'style="width:auto;padding:0 8px"')+b("colA","＋"+L("Col","عمود"),L("Add column","إضافة عمود"),'style="width:auto;padding:0 8px"')+b("rowD","－"+L("Row","صف"),L("Delete row","حذف الصف"),'style="width:auto;padding:0 8px"')+b("colD","－"+L("Col","عمود"),L("Delete column","حذف العمود"),'style="width:auto;padding:0 8px"')+b("tblD",ic("trash"),L("Delete table","حذف الجدول"))}</span>
+    <input type="file" id="wd-file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+  </div>`}
+function wdBar(){return `<div class="wd-bar"><span id="wd-count"></span><span class="sp"></span>
+  <button type="button" class="btn sm" data-wd="print">${ic("print")}${L("Print / PDF","طباعة / PDF")}</button><button type="button" class="btn sm" data-wd="word">${ic("dl")}${L("Download Word","تحميل Word")}</button>
+  <select id="wd-zoom" data-wdsel="zoom" aria-label="Zoom">${[75,100,125,150].map(z=>`<option value="${z}" ${z===WD.zoom?"selected":""}>${z}%</option>`).join("")}</select></div>`}
+const paper=()=>$("#wd-paper");
+function wdMount(){const box=$("#doc-editor"),p=S.pages[S.docId];if(!box||!p)return;const ed=can("wiki.edit");
+  box.innerHTML=`<div class="wd-paper" id="wd-paper" ${ed?'contenteditable="true"':""} spellcheck="true" dir="${p.dir==="rtl"||p.dir==="ltr"?p.dir:(S.lang==="ar"?"rtl":"ltr")}"></div>`;
+  const pa=paper();pa.innerHTML=wdClean(wdPageHTML(p))||"<p><br></p>";pa.style.zoom=WD.zoom/100;WD.stored=typeof p.html==="string"?p.html:"";WD.pending=false;WD.id=S.docId;
+  try{document.execCommand("defaultParagraphSeparator",false,"p")}catch(e){}wdState()}
+function wdSync(){const p=S.pages[S.docId],pa=paper();if(!p||!pa)return;if(!pa.isConnected||WD.id!==S.docId){wdMount();return}
+  const focused=pa.contains(document.activeElement);if(focused||WD.pending)return;
+  if(typeof p.html==="string"&&p.html!==WD.stored){wdMount()}else{const ed=can("wiki.edit");if((pa.contentEditable==="true")!==ed)pa.contentEditable=ed?"true":"false"}}
+function wdQueue(){WD.pending=true;clearTimeout(WD.timer);WD.timer=setTimeout(wdFlush,900);wdCount()}
+function wdFlush(){clearTimeout(WD.timer);if(!WD.pending)return;WD.pending=false;const pa=paper(),p=S.pages[S.docId];if(!pa||!p||WD.id!==S.docId)return;
+  let h=wdClean(pa.innerHTML);if(h.length>900000){toast(L("This page is too large to save. Remove some images.","الصفحة كبيرة جدًا للحفظ. شيل بعض الصور."));return}
+  if(h===WD.stored)return;WD.stored=h;patch("pages",S.docId,{html:h,dir:pa.getAttribute("dir"),updatedAt:Date.now(),updatedBy:S.uid||""})}
+function wdCount(){const pa=paper(),el=$("#wd-count");if(!pa||!el)return;const tx=pa.innerText.trim();const w=tx?tx.split(/\s+/).length:0;el.textContent=nf(w)+" "+L("words","كلمة")+" · "+nf(tx.length)+" "+L("characters","حرف")}
+function wdFocus(){const pa=paper();if(!pa)return false;pa.focus({preventScroll:true});if(WD.range){const s=getSelection();s.removeAllRanges();s.addRange(WD.range)}return true}
+function wdExec(cmd,val){if(!can("wiki.edit")||!wdFocus())return;try{document.execCommand("styleWithCSS",false,true);document.execCommand(cmd,false,val==null?null:val)}catch(e){}wdSaveRange();wdQueue();wdState()}
+function wdSaveRange(){const s=getSelection(),pa=paper();if(pa&&s.rangeCount&&pa.contains(s.anchorNode))WD.range=s.getRangeAt(0).cloneRange()}
+function wdBlocks(){const pa=paper(),s=getSelection();if(!pa||!s.rangeCount)return [];const r=s.getRangeAt(0);const sel="p,div,h1,h2,h3,h4,h5,h6,li,blockquote,td,th,pre";
+  let a=[...pa.querySelectorAll(sel)].filter(el=>r.intersectsNode(el)&&!el.querySelector(sel));if(!a.length){document.execCommand("formatBlock",false,"p");a=[...pa.querySelectorAll(sel)].filter(el=>r.intersectsNode(el)&&!el.querySelector(sel))}return a}
+function wdSize(px){if(!wdFocus())return;document.execCommand("styleWithCSS",false,true);document.execCommand("fontSize",false,"7");
+  paper().querySelectorAll('[style*="xxx-large"],[style*="-webkit-xxx-large"],font[size="7"]').forEach(el=>{if(el.tagName==="FONT"){const sp=document.createElement("span");sp.style.fontSize=px+"px";while(el.firstChild)sp.appendChild(el.firstChild);el.replaceWith(sp)}else el.style.fontSize=px+"px"});wdSaveRange();wdQueue()}
+function wdCell(){const s=getSelection(),pa=paper();if(!pa||!s.anchorNode||!pa.contains(s.anchorNode))return null;const n=s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement;return n&&n.closest("td,th")}
+function wdTable(op){const c=wdCell();if(!c)return;const tr=c.parentElement,tb=c.closest("table"),i=[...tr.children].indexOf(c);
+  if(op==="rowA"){const n=tr.cloneNode(true);n.querySelectorAll("td,th").forEach(x=>{x.innerHTML="<br>";x.removeAttribute("colspan");x.removeAttribute("rowspan")});tr.after(n)}
+  else if(op==="rowD"){if(tb.rows.length<=1)tb.remove();else tr.remove()}
+  else if(op==="colA"){[...tb.rows].forEach(r=>{const x=r.cells[i];if(x){const n=x.cloneNode(false);n.innerHTML="<br>";x.after(n)}})}
+  else if(op==="colD"){if(tr.cells.length<=1)tb.remove();else [...tb.rows].forEach(r=>{if(r.cells[i])r.cells[i].remove()})}
+  else if(op==="tblD")tb.remove();
+  wdQueue();wdState()}
+function wdInsertTable(r,c){const td='<td><br></td>';const h=`<table><tbody>${("<tr>"+td.repeat(c)+"</tr>").repeat(r)}</tbody></table><p><br></p>`;const before=new Set(paper().querySelectorAll("table"));wdExec("insertHTML",h);const nt=[...paper().querySelectorAll("table")].find(x=>!before.has(x));if(nt){const c=nt.querySelector("td");if(c){setCaretIn(c);wdSaveRange();wdState()}}}
+function wdTableGrid(btn){const old=$("#wd-grid");if(old){old.remove();return}const pop=document.createElement("div");pop.id="wd-grid";pop.className="wd-grid";
+  let h="<div class='cells'>";for(let r=1;r<=6;r++)for(let c=1;c<=8;c++)h+=`<i data-r="${r}" data-c="${c}"></i>`;pop.innerHTML=h+"</div><div class='lab' id='wd-gl'>—</div>";
+  const b=btn.getBoundingClientRect();pop.style.top=(b.bottom+4)+"px";pop.style.left=Math.max(8,Math.min(b.left,innerWidth-190))+"px";document.body.appendChild(pop)}
+function wdLink(){if(!wdFocus())return;const s=getSelection();const cur=s.anchorNode&&(s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement);const a=cur&&cur.closest("a");
+  let u=prompt(L("Link address (leave empty to remove)","عنوان الرابط (سيبه فاضي للإزالة)"),a?a.getAttribute("href"):"https://");if(u==null)return;u=u.trim();
+  if(!u){wdExec("unlink");return}if(!/^(https?:|mailto:)/i.test(u))u="https://"+u;wdExec("createLink",u)}
+async function wdImage(file){if(!file)return;try{const d=await wdImgData(file,1400);wdFocus();wdExec("insertImage",d.url);
+    const pa=paper();pa.querySelectorAll("img").forEach(im=>{if(!im.style.maxWidth){im.style.maxWidth="100%";im.style.height="auto"}});wdQueue()}catch(e){toast(L("Couldn't add this image (PNG/JPG/GIF/WebP, under about 600 KB after compression).","مقدرتش أضيف الصورة (PNG/JPG/GIF/WebP)."))}}
+function wdDir(d){if(!can("wiki.edit")||!wdFocus())return;wdBlocks().forEach(b=>{b.setAttribute("dir",d);b.style.textAlign=d==="rtl"?"right":"left"});wdQueue();wdState()}
+function wdWordFile(){const p=S.pages[S.docId],pa=paper();if(!p||!pa)return;const body=wdClean(pa.innerHTML);
+  const doc=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(p.title||"")}</title><style>body{font-family:Arial,Tahoma,sans-serif;font-size:11pt;line-height:1.4}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px 8px;vertical-align:top}img{max-width:100%}blockquote{border-left:4px solid #ccc;margin-left:0;padding-left:12px}</style></head><body dir="${pa.getAttribute("dir")}"><h1>${esc(p.title||"")}</h1>${body}</body></html>`;
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿",doc],{type:"application/msword"}));a.download=((p.title||"document").replace(/[\\/:*?"<>|]+/g," ").trim()||"document")+".doc";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+function wdState(){const rb=$("#wd-ribbon");if(!rb)return;const pa=paper();const inside=pa&&getSelection().rangeCount&&pa.contains(getSelection().anchorNode);
+  rb.querySelectorAll("[data-wd]").forEach(b=>{const c=b.dataset.wd;if(/^(bold|italic|underline|strikeThrough|subscript|superscript|insertUnorderedList|insertOrderedList|justifyLeft|justifyCenter|justifyRight|justifyFull)$/.test(c)){let on=false;try{on=inside&&document.queryCommandState(c)}catch(e){}b.classList.toggle("on",!!on)}});
+  if(inside){try{const f=(document.queryCommandValue("fontName")||"").replace(/["']/g,"");const fs=$("#wd-font");if(fs&&f)fs.value=WD_FONTS.includes(f)?f:fs.value;
+    let bl=document.queryCommandValue("formatBlock").toLowerCase();const ss=$("#wd-style");if(ss)ss.value=["h1","h2","h3","blockquote","pre"].includes(bl)?bl:"p";
+    const n=getSelection().anchorNode;const el=n&&(n.nodeType===1?n:n.parentElement);if(el){const px=Math.round(parseFloat(getComputedStyle(el).fontSize)*0.75)||12;const sz=$("#wd-size");if(sz){const pt=WD_SIZES.reduce((a,b)=>Math.abs(b-px)<Math.abs(a-px)?b:a,12);sz.value=String(pt)}}}catch(e){}}
+  const tb=$("#wd-tbl");if(tb)tb.hidden=!(inside&&wdCell())}
+document.addEventListener("selectionchange",()=>{if(S.page!=="doc")return;wdSaveRange();wdState()});
+document.addEventListener("mousedown",e=>{const b=e.target.closest&&e.target.closest("#wd-ribbon .wd-b,.wd-bar .btn");if(b&&!b.matches("label"))e.preventDefault();const g=$("#wd-grid");if(g&&!e.target.closest("#wd-grid")&&!e.target.closest('[data-wd="table"]'))g.remove()});
+document.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest("#wd-grid i");if(g){const r=+g.dataset.r,c=+g.dataset.c;$("#wd-grid").remove();wdInsertTable(r,c);return}
+  const b=e.target.closest&&e.target.closest("[data-wd]");if(!b)return;const c=b.dataset.wd;
+  if(c==="undo"||c==="redo"){wdFocus();document.execCommand(c);wdQueue();return}
+  if(c==="link")return wdLink();if(c==="table")return wdTableGrid(b);if(c==="image"){const f=$("#wd-file");if(f)f.click();return}
+  if(c==="hr")return wdExec("insertHorizontalRule");if(c==="pb")return wdExec("insertHTML",'<div class="wd-pb" style="page-break-after:always"></div><p><br></p>');
+  if(c==="dirLtr")return wdDir("ltr");if(c==="dirRtl")return wdDir("rtl");
+  if(c==="print"){wdFlush();window.print();return}if(c==="word")return wdWordFile();
+  if(/^(rowA|rowD|colA|colD|tblD)$/.test(c))return wdTable(c);
+  wdExec(c)});
+document.addEventListener("mouseover",e=>{const g=e.target.closest&&e.target.closest("#wd-grid i");if(!g)return;const r=+g.dataset.r,c=+g.dataset.c;document.querySelectorAll("#wd-grid i").forEach(i=>i.classList.toggle("on",+i.dataset.r<=r&&+i.dataset.c<=c));const l=$("#wd-gl");if(l)l.textContent=r+" × "+c});
+document.addEventListener("change",e=>{const el=e.target;
+  if(el.id==="wd-file"){const f=el.files&&el.files[0];el.value="";wdImage(f);return}
+  if(el.id==="wb-file"){const f=el.files&&el.files[0];el.value="";wbAddImage(f);return}
+  if(el.dataset&&el.dataset.wb==="align"){const v=el.value;el.value="";if(v)wbAlign(v);return}
+  const k=el.dataset&&el.dataset.wdsel;if(!k)return;
+  if(k==="style"){wdExec("formatBlock",el.value==="p"?"<p>":"<"+el.value+">");return}
+  if(k==="font"){wdExec("fontName",el.value);return}
+  if(k==="size"){wdSize(+el.value*96/72);return}
+  if(k==="lh"){if(!el.value||!wdFocus())return;wdBlocks().forEach(b=>{b.style.lineHeight=el.value});el.value="";wdQueue();return}
+  if(k==="zoom"){WD.zoom=+el.value;const pa=paper();if(pa)pa.style.zoom=WD.zoom/100}});
+document.addEventListener("input",e=>{const el=e.target;
+  if(el.dataset&&el.dataset.wb==="tc"){wbSelItems(x=>wbIsBox(x)&&x.type!=="image").forEach(x=>wbPatch(x.id,{tc:el.value}));return}
+  if(el.dataset&&el.dataset.wdcolor){wdExec(el.dataset.wdcolor,el.value);const i=$(el.dataset.wdcolor==="foreColor"?"#wd-fc":"#wd-bc");if(i)i.style.background=el.value;return}
+  if(el.id==="wd-paper"){wdQueue()}});
+document.addEventListener("keydown",e=>{const pa=e.target.id==="wd-paper"?e.target:null;if(!pa)return;
+  if(e.key==="Tab"&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const c=wdCell();if(c){const cells=[...c.closest("table").querySelectorAll("td,th")];const i=cells.indexOf(c)+(e.shiftKey?-1:1);
+      if(i>=cells.length){wdTable("rowA");const n=[...c.closest("table").querySelectorAll("td,th")];n[i]&&setCaretIn(n[i])}else if(cells[i])setCaretIn(cells[i]);return}
+    const li=getSelection().anchorNode;const inLi=li&&(li.nodeType===1?li:li.parentElement).closest("li");wdExec(e.shiftKey?"outdent":(inLi?"indent":"insertHTML"),inLi||e.shiftKey?null:"&emsp;")}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();wdLink()}});
+function setCaretIn(el){const r=document.createRange();r.selectNodeContents(el);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+document.addEventListener("paste",e=>{const pa=e.target.id==="wd-paper"?e.target:null;if(!pa||!can("wiki.edit"))return;const cd=e.clipboardData;if(!cd)return;
+  const img=[...(cd.files||[])].find(f=>/^image\//.test(f.type));if(img){e.preventDefault();wdImage(img);return}
+  const h=cd.getData("text/html");e.preventDefault();if(h){const m=h.match(/<body[^>]*>([\s\S]*)<\/body>/i);wdExec("insertHTML",wdClean(m?m[1]:h))}else wdExec("insertText",cd.getData("text/plain"))});
+document.addEventListener("drop",e=>{const pa=e.target.closest&&e.target.closest("#wd-paper");if(!pa||!can("wiki.edit"))return;const f=[...(e.dataTransfer.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();wdImage(f)}});
+document.addEventListener("focusout",e=>{if(e.target.id==="wd-paper")setTimeout(wdFlush,50)});
+document.addEventListener("paste",e=>{if(S.page!=="board"||isTyping(e.target)||!can("board.edit"))return;const cd=e.clipboardData;const img=cd&&[...(cd.files||[])].find(f=>/^image\//.test(f.type));
+  if(img){e.preventDefault();wbAddImage(img);return}if(WB.clip&&WB.clip.length){e.preventDefault();WB.sel=new Set(WB.clipIds.filter(i=>WB.items[i]));wbDuplicate()}});
+window.addEventListener("beforeunload",()=>{try{wdFlush()}catch(e){}});
 
 /* ================= block editor ================= */
 const ED={pending:{},timers:{},src:{},pageLog:{}};
@@ -1149,10 +1359,18 @@ function edKey(e){
 
 /* ================= whiteboards ================= */
 const STICKY=["#FFE58A","#FFC48C","#FFB3C7","#B8F0C2","#A8D8FF","#D7C4FF","#E3E5EA"];
-const BOXES=["sticky","rect","ellipse","text","frame"];
-const DEF={sticky:[180,180],rect:[200,120],ellipse:[170,170],text:[260,44],frame:[640,420]};
-const WB_TOOLS=[["select","cursor","V"],["hand","hand","H"],null,["sticky","sticky","N"],["rect","square","R"],["ellipse","circle","O"],["text","type","T"],["arrow","arrow","A"],["pen","pen","P"],["frame","frame","F"]];
-const WB={id:null,items:{},unsub:null,view:{x:0,y:0,z:1},tool:"select",sel:new Set(),drag:null,editing:null,local:{},room:null,roomUnsub:null,ptrs:new Map(),space:false,names:{},fitted:false,loaded:false,ctxSig:"",myColor:"#C2410C",rq:0,els:{},hideEmpty:false};
+const NS="http://www.w3.org/2000/svg";
+const SVGSHAPES={tri:"50,4 96,96 4,96",diamond:"50,3 97,50 50,97 3,50",hex:"26,5 74,5 98,50 74,95 26,95 2,50",star:"50,3 61,37 97,37 68,58 79,93 50,72 21,93 32,58 3,37 39,37",para:"22,5 98,5 78,95 2,95",pent:"50,3 97,38 79,96 21,96 3,38",arrowR:"2,30 60,30 60,8 98,50 60,92 60,70 2,70"};
+const SHAPE_LIST=["rect","rrect","ellipse","tri","diamond","hex","star","para","pent","arrowR"];
+const BOXES=["sticky","rect","rrect","ellipse","text","frame","image",...Object.keys(SVGSHAPES)];
+const wbTx=el=>el.querySelector(".wb-tx");
+const safeSrc=u=>/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(u||"")||/^https:\/\//i.test(u||"")?u:"";
+const PEN_COLORS=["#1E1F24","#2F6FEB","#C2410C","#23935F","#8E4FCB","#D23F7A"];
+const DEF={sticky:[180,180],rect:[200,120],rrect:[200,120],ellipse:[170,170],text:[260,44],frame:[640,420],tri:[170,150],diamond:[170,150],hex:[180,150],star:[170,160],para:[200,120],pent:[170,160],arrowR:[200,110],image:[320,240]};
+const WB_TOOLS=[["select","cursor","V"],["hand","hand","H"],null,["sticky","sticky","N"],["text","type","T"],["shapes","square","R"],["lines","arrow","A"],["pen","pen","P"],["frame","frame","F"],null,["image","image","I"],["tpl","board","M"]];
+const HIST={undo:[],redo:[],cur:null,t:0,busy:false};
+const wbClone=o=>o==null?null:JSON.parse(JSON.stringify(o));
+const WB={id:null,items:{},unsub:null,view:{x:0,y:0,z:1},tool:"select",sel:new Set(),drag:null,editing:null,local:{},room:null,roomUnsub:null,ptrs:new Map(),space:false,names:{},fitted:false,loaded:false,ctxSig:"",myColor:"#C2410C",rq:0,els:{},hideEmpty:false,showTpl:false,fly:null,pen:{c:"#2F6FEB",w:3,hl:false}};
 let ROOM=null;
 const isTyping=el=>!!el&&(el.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName||""));
 const wbIsBox=it=>!!it&&BOXES.includes(it.type);
@@ -1163,13 +1381,19 @@ function wbMaxZ(){return wbAll().reduce((m,i)=>Math.max(m,+i.z||0),0)}
 const wbPath=id=>"boards/"+WB.id+"/items/"+id;
 function wbSched(){if(WB.rq)return;WB.rq=requestAnimationFrame(()=>{WB.rq=0;wbRender()})}
 function wbMem(){S.mem.wb[WB.id]=WB.items}
-function wbPut(id,data){if(S.readonly||!WB.id)return;if(DB)enqueue(wbPath(id),()=>DB.doc(wbPath(id)).set(data)).catch(onWriteErr);else{WB.items=Object.assign({},WB.items,{[id]:data});wbMem()}wbSched()}
-function wbPatch(id,data){if(S.readonly||!WB.items[id])return;if(DB)enqueue(wbPath(id),()=>DB.doc(wbPath(id)).update(data)).catch(onWriteErr);else{WB.items=Object.assign({},WB.items,{[id]:Object.assign({},WB.items[id],data)});wbMem();delete WB.local[id]}wbSched()}
-function wbDel(id){if(S.readonly)return;if(DB)enqueue(wbPath(id),()=>DB.doc(wbPath(id)).delete()).catch(onWriteErr);else{const c=Object.assign({},WB.items);delete c[id];WB.items=c;wbMem()}delete WB.local[id];WB.sel.delete(id);wbSched()}
+function wbRec(id,prev,next){if(HIST.busy)return;if(!HIST.cur)HIST.cur=[];HIST.cur.push({id,prev,next});clearTimeout(HIST.t);HIST.t=setTimeout(()=>{if(HIST.cur&&HIST.cur.length){HIST.undo.push(HIST.cur);if(HIST.undo.length>100)HIST.undo.shift();HIST.redo=[]}HIST.cur=null;wbHistUI()},40)}
+function wbPut(id,data){if(S.readonly||!WB.id)return;wbRec(id,wbClone(WB.items[id]),wbClone(data));if(DB)enqueue(wbPath(id),()=>DB.doc(wbPath(id)).set(data)).catch(onWriteErr);else{WB.items=Object.assign({},WB.items,{[id]:data});wbMem()}wbSched()}
+function wbPatch(id,data){if(S.readonly||!WB.items[id])return;const pv=wbClone(WB.items[id]);wbRec(id,pv,Object.assign({},pv,wbClone(data)));if(DB)enqueue(wbPath(id),()=>DB.doc(wbPath(id)).update(data)).catch(onWriteErr);else{WB.items=Object.assign({},WB.items,{[id]:Object.assign({},WB.items[id],data)});wbMem();delete WB.local[id]}wbSched()}
+function wbDel(id){if(S.readonly)return;if(WB.items[id])wbRec(id,wbClone(WB.items[id]),null);if(DB)enqueue(wbPath(id),()=>DB.doc(wbPath(id)).delete()).catch(onWriteErr);else{const c=Object.assign({},WB.items);delete c[id];WB.items=c;wbMem()}delete WB.local[id];WB.sel.delete(id);wbSched()}
+function wbHistUI(){const u=$("#wb-undo"),r=$("#wb-redo");if(u)u.disabled=!HIST.undo.length;if(r)r.disabled=!HIST.redo.length}
+function wbUndo(){if(!can("board.edit"))return;if(HIST.cur&&HIST.cur.length){clearTimeout(HIST.t);HIST.undo.push(HIST.cur);HIST.cur=null}const b=HIST.undo.pop();if(!b){wbHistUI();return}
+  HIST.busy=true;for(let i=b.length-1;i>=0;i--){const e=b[i];if(e.prev==null)wbDel(e.id);else wbPut(e.id,wbClone(e.prev));delete WB.local[e.id]}HIST.busy=false;HIST.redo.push(b);WB.sel=new Set([...WB.sel].filter(k=>WB.items[k]));wbHistUI()}
+function wbRedo(){if(!can("board.edit"))return;const b=HIST.redo.pop();if(!b){wbHistUI();return}
+  HIST.busy=true;b.forEach(e=>{if(e.next==null)wbDel(e.id);else wbPut(e.id,wbClone(e.next));delete WB.local[e.id]});HIST.busy=false;HIST.undo.push(b);wbHistUI()}
 function wbJoin(id){if(!ROOM)return;const name=id.toLowerCase().replace(/[^a-z0-9_.-]/g,"").slice(0,48);if(!/^[a-z0-9]/.test(name))return;
   ROOM.join(name).then(r=>{if(WB.id!==id){r.leave().catch(()=>{});return}WB.room=r;WB.roomUnsub=r.onPeers(()=>wbPeers(),()=>{WB.room=null;wbPeers()});r.presence({c:WB.myColor}).catch(()=>{})}).catch(()=>{})}
 function wbOpen(id){
-  wbClose();Object.assign(WB,{id,items:{},local:{},sel:new Set(),editing:null,drag:null,fitted:false,loaded:false,view:{x:0,y:0,z:1},hideEmpty:false,ctxSig:""});
+  wbClose();HIST.undo=[];HIST.redo=[];HIST.cur=null;Object.assign(WB,{id,items:{},local:{},sel:new Set(),editing:null,drag:null,fitted:false,loaded:false,view:{x:0,y:0,z:1},hideEmpty:false,showTpl:false,fly:null,ctxSig:""});
   if(DB){WB.unsub=DB.collection("boards/"+id+"/items").onSnapshot(sn=>{const m={};sn.docs.forEach(d=>{m[d.id]=d.data()});WB.items=m;
       for(const k of Object.keys(WB.local)){if(WB.drag&&WB.drag.start&&WB.drag.start[k])continue;const v=m[k],l=WB.local[k];if(!v||Object.keys(l).every(f=>v[f]===l[f]))delete WB.local[k]}
       WB.loaded=true;wbSched()},()=>{WB.loaded=true;wbSched()})}
@@ -1183,7 +1407,11 @@ function boardPageHTML(){
   <div class="crumb"><small>${ic("wb")}${t("boards")}</small><input id="wb-title" class="wb-title" value="${esc(b.title||"")}" placeholder="${t("untitledBoard")}" ${ed?"":"readonly"} aria-label="${t("title")}"></div>
   <div class="top-actions"><span class="wb-here" id="wb-peers" hidden></span>${can("wiki.delete")?`<button class="btn danger sm" data-act="arm" data-do="del-board" data-id="${esc(S.boardId)}">${t("deleteBoard")}</button>`:""}</div></header>${banner()}
   <section class="wb"><div class="wb-canvas tool-${WB.tool}" id="wb-canvas" tabindex="0" aria-label="${t("boards")}"><div class="wb-world" id="wb-world"><svg class="wb-svg" id="wb-svg" width="1" height="1" aria-hidden="true"></svg><div id="wb-items"></div></div><div class="wb-marquee" id="wb-marquee" hidden></div><div id="wb-cursors"></div></div>
-  ${ed?`<div class="wb-tools" role="toolbar">${WB_TOOLS.map(x=>x?`<button data-act="wb-tool" data-t="${x[0]}" class="${WB.tool===x[0]?"on":""}" title="${t("tool_"+x[0])} (${x[2]})" aria-label="${t("tool_"+x[0])}">${ic(x[1])}</button>`:"<hr>").join("")}</div>`:""}
+  ${ed?`<div class="wb-tools" role="toolbar">${WB_TOOLS.map(x=>{if(!x)return "<hr>";const lab=L(({select:"Select (V)",hand:"Pan (H)",sticky:"Sticky note (N)",text:"Text (T)",shapes:"Shapes (R)",lines:"Lines & arrows (A)",pen:"Pen & highlighter (P)",frame:"Frame (F)",image:"Image (I)",tpl:"Templates"})[x[0]],({select:"تحديد (V)",hand:"تحريك (H)",sticky:"ورقة ملاحظات (N)",text:"نص (T)",shapes:"أشكال (R)",lines:"خطوط وأسهم (A)",pen:"قلم وهايلايتر (P)",frame:"إطار (F)",image:"صورة (I)",tpl:"قوالب"})[x[0]]);
+    const act=x[0]==="shapes"||x[0]==="lines"||x[0]==="pen"?`data-act="wb-fly" data-f="${x[0]}"`:x[0]==="image"?'data-act="wb-img"':x[0]==="tpl"?'data-act="wb-tpl-open"':`data-act="wb-tool" data-t="${x[0]}"`;
+    return `<button ${act} class="${WB.tool===x[0]?"on":""}" title="${lab}" aria-label="${lab}">${ic(x[1])}</button>`}).join("")}</div><div class="wb-fly" id="wb-fly" hidden></div>
+  <div class="wb-hist"><button id="wb-undo" data-act="wb-undo" title="${L("Undo (Ctrl+Z)","تراجع (Ctrl+Z)")}" aria-label="undo" ${HIST.undo.length?"":"disabled"}>${ic("undo")}</button><button id="wb-redo" data-act="wb-redo" title="${L("Redo (Ctrl+Y)","إعادة (Ctrl+Y)")}" aria-label="redo" ${HIST.redo.length?"":"disabled"}>${ic("redo")}</button></div>
+  <input type="file" id="wb-file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>`:""}
   <div class="wb-ctx" id="wb-ctx" hidden></div>
   <div class="wb-zoom"><button data-act="wb-zoom" data-d="-1" aria-label="zoom out">−</button><button data-act="wb-fit" id="wb-zl" title="${t("fit")}">100%</button><button data-act="wb-zoom" data-d="1" aria-label="zoom in">+</button></div>
   ${ed?`<div class="wb-empty" id="wb-empty" hidden><div class="wb-empty-card"><h2>${t("boardEmptyH")}</h2><p>${t("tplHint")}</p><div class="tpls">${["brainstorm","journey","retro","mood"].map(k=>`<button class="tpl" data-act="wb-tpl" data-v="${k}"><b>${t("tpl_"+k)}</b><span>${t("tplD_"+k)}</span></button>`).join("")}</div><div><button class="btn" data-act="wb-blank">${t("startBlank2")}</button></div></div></div>`:""}</section>`;
@@ -1191,31 +1419,38 @@ function boardPageHTML(){
 function wbSyncHeader(){setVal("wb-title",(S.boards[S.boardId]||{}).title||"")}
 function wbMount(){const cv=$("#wb-canvas");if(!cv)return;WB.els={};WB.ctxSig="";
   cv.addEventListener("pointerdown",wbDown);cv.addEventListener("wheel",wbWheel,{passive:false});cv.addEventListener("dblclick",wbDbl);
+  cv.addEventListener("dragover",e=>{if(can("board.edit"))e.preventDefault()});
+  cv.addEventListener("drop",e=>{const f=[...(e.dataTransfer.files||[])].find(x=>/^image\//.test(x.type));if(!f||!can("board.edit"))return;e.preventDefault();wbAddImage(f,toWorld(e))});
   cv.addEventListener("pointerleave",()=>{if(WB.room)WB.room.presence({x:null,y:null}).catch(()=>{})});
   wbApplyView();wbRender()}
 function wbApplyView(){const w=$("#wb-world"),cv=$("#wb-canvas");if(!w)return;const v=WB.view;w.style.transform=`translate(${v.x}px,${v.y}px) scale(${v.z})`;const g=24*v.z;cv.style.backgroundSize=`${g}px ${g}px`;cv.style.backgroundPosition=`${v.x}px ${v.y}px`;const zl=$("#wb-zl");if(zl)zl.textContent=Math.round(v.z*100)+"%";wbPeers()}
 function wbEdge(o,to){const cx=o.x+o.w/2,cy=o.y+o.h/2,dx=to[0]-cx,dy=to[1]-cy;if(!dx&&!dy)return [cx,cy];const k=Math.min(dx?(o.w/2+6)/Math.abs(dx):Infinity,dy?(o.h/2+6)/Math.abs(dy):Infinity);return [cx+dx*k,cy+dy*k]}
 function wbArrowPts(it){const box=id=>{const o=id&&wbGet(id);return wbIsBox(o)?o:null};const A=box(it.from),Bx=box(it.to);
   const p1=A?[A.x+A.w/2,A.y+A.h/2]:[+it.x1||0,+it.y1||0],p2=Bx?[Bx.x+Bx.w/2,Bx.y+Bx.h/2]:[+it.x2||0,+it.y2||0];return [A?wbEdge(A,p2):p1,Bx?wbEdge(Bx,p1):p2]}
-function arrowSvg(a,b,color,sel,id){const ang=Math.atan2(b[1]-a[1],b[0]-a[0]),L=13;const h1=[b[0]-L*Math.cos(ang-0.42),b[1]-L*Math.sin(ang-0.42)],h2=[b[0]-L*Math.cos(ang+0.42),b[1]-L*Math.sin(ang+0.42)];
-  const dd=`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`,hd=`M${h1[0]} ${h1[1]}L${b[0]} ${b[1]}L${h2[0]} ${h2[1]}`;
-  return `<g ${id?`data-id="${esc(id)}"`:""}>${sel?`<path d="${dd}" class="halo"/>`:""}<path d="${dd}${hd}" class="hit"/><path d="${dd}" stroke="${color}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="${hd}" stroke="${color}" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`}
+function arrowSvg(a,b,color,sel,id,o){o=o||{};const sw=Math.min(12,Math.max(1.5,+o.sw||2.5)),head=!(o.head===0||o.head===false);const ang=Math.atan2(b[1]-a[1],b[0]-a[0]),L=10+sw*1.6;const h1=[b[0]-L*Math.cos(ang-0.42),b[1]-L*Math.sin(ang-0.42)],h2=[b[0]-L*Math.cos(ang+0.42),b[1]-L*Math.sin(ang+0.42)];
+  const dd=`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`,hd=`M${h1[0]} ${h1[1]}L${b[0]} ${b[1]}L${h2[0]} ${h2[1]}`;const da=o.dash?` stroke-dasharray="${sw*3} ${sw*2.2}"`:"";
+  return `<g ${id?`data-id="${esc(id)}"`:""}>${sel?`<path d="${dd}" class="halo"/>`:""}<path d="${dd}${head?hd:""}" class="hit"/><path d="${dd}" stroke="${color}" stroke-width="${sw}" fill="none" stroke-linecap="round"${da}/>${head?`<path d="${hd}" stroke="${color}" stroke-width="${sw}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:""}</g>`}
 function wbSvg(it){const sel=WB.sel.has(it.id);
-  if(it.type==="arrow"){const [a,b]=wbArrowPts(it);return arrowSvg(a,b,okColor(it.color),sel,it.id)}
+  if(it.type==="arrow"){const [a,b]=wbArrowPts(it);return arrowSvg(a,b,okColor(it.color),sel,it.id,{head:it.head,dash:it.dash,sw:it.sw})}
   if(it.type==="pen"){const p=Array.isArray(it.pts)?it.pts:[];let s="";const ox=+it.x||0,oy=+it.y||0;for(let i=0;i+1<p.length;i+=2)s+=(ox+(+p[i]||0))+","+(oy+(+p[i+1]||0))+" ";
-    return `<g data-id="${esc(it.id)}">${sel?`<polyline points="${s}" class="halo"/>`:""}<polyline points="${s}" class="hit"/><polyline points="${s}" fill="none" stroke="${okColor(it.color)}" stroke-width="${[2,3,6].includes(+it.sw)?+it.sw:3}" stroke-linecap="round" stroke-linejoin="round"/></g>`}
+    const w=Math.min(40,Math.max(1,+it.sw||3));return `<g data-id="${esc(it.id)}">${sel?`<polyline points="${s}" class="halo"/>`:""}<polyline points="${s}" class="hit"/><polyline points="${s}" fill="none" stroke="${okColor(it.color)}" stroke-width="${w}" ${it.hl?'opacity=".4" ':""}stroke-linecap="round" stroke-linejoin="round"/></g>`}
   return ""}
 function wbRender(){
   const box=$("#wb-items");if(S.page!=="board"||!box)return;const cv=$("#wb-canvas");
   if(!WB.fitted&&WB.loaded){WB.fitted=true;if(Object.keys(WB.items).length)wbFit();else{const r=cv.getBoundingClientRect();WB.view={x:r.width/2,y:r.height/2,z:1};wbApplyView()}}
   const ed=can("board.edit");const all=wbAll().sort((a,b)=>wbZ(a)-wbZ(b));const single=WB.sel.size===1?[...WB.sel][0]:null;const seen=new Set();let i=0;
   all.filter(wbIsBox).forEach(it=>{seen.add(it.id);let el=WB.els[it.id];
-    if(!el){el=document.createElement("div");el.dataset.id=it.id;const tx=document.createElement("div");tx.className="wb-tx";tx.dir="auto";el.appendChild(tx);WB.els[it.id]=el}
+    if(!el){el=document.createElement("div");el.dataset.id=it.id;
+      if(SVGSHAPES[it.type]){const sv=document.createElementNS(NS,"svg");sv.setAttribute("class","wb-shp");sv.setAttribute("viewBox","0 0 100 100");sv.setAttribute("preserveAspectRatio","none");const pg=document.createElementNS(NS,"polygon");pg.setAttribute("points",SVGSHAPES[it.type]);sv.appendChild(pg);el.appendChild(sv)}
+      if(it.type==="image"){const im=document.createElement("img");im.className="wb-img";im.draggable=false;im.alt="";el.appendChild(im)}
+      const tx=document.createElement("div");tx.className="wb-tx";tx.dir="auto";el.appendChild(tx);WB.els[it.id]=el}
     const c=it.type==="sticky"?(STICKY.includes(it.color)?it.color:STICKY[0]):okColor(it.color);
-    el.className="wb-item wb-"+it.type+(WB.sel.has(it.id)?" sel":"");
-    el.style.cssText=`left:${+it.x||0}px;top:${+it.y||0}px;width:${Math.max(20,+it.w||100)}px;height:${Math.max(20,+it.h||40)}px;--c:${c};${it.type==="text"?`font-size:${[16,22,32,48].includes(+it.fs)?+it.fs:22}px;`:""}`;
-    const tx=el.firstChild;if(WB.editing!==it.id&&tx.textContent!==(it.text||""))tx.textContent=it.text||"";
-    let h=el.querySelector(".wb-h");const wantH=ed&&single===it.id&&WB.editing!==it.id;
+    el.className="wb-item wb-"+it.type+(SVGSHAPES[it.type]?" wb-svgshape":"")+(WB.sel.has(it.id)?" sel":"")+(it.lock?" locked":"");
+    const fz=+it.fs;
+    el.style.cssText=`left:${+it.x||0}px;top:${+it.y||0}px;width:${Math.max(20,+it.w||100)}px;height:${Math.max(20,+it.h||40)}px;--c:${c};${fz>=8&&fz<=160?`font-size:${fz}px;`:(it.type==="text"?"font-size:22px;":"")}${/^#[0-9a-fA-F]{6}$/.test(it.tc||"")?`color:${it.tc};`:""}${it.b?"font-weight:700;":""}${it.i?"font-style:italic;":""}${["left","center","right"].includes(it.al)?`--al:${it.al};`:""}`;
+    if(it.type==="image"){const im=el.querySelector(".wb-img");const sr=safeSrc(it.src);if(im&&im.dataset.s!==sr){im.dataset.s=sr;im.src=sr}}
+    const tx=wbTx(el);if(WB.editing!==it.id&&tx.textContent!==(it.text||""))tx.textContent=it.text||"";
+    let h=el.querySelector(".wb-h");const wantH=ed&&single===it.id&&WB.editing!==it.id&&!it.lock;
     if(wantH&&!h){h=document.createElement("span");h.className="wb-h";el.appendChild(h)}else if(!wantH&&h)h.remove();
     let tb=el.querySelector(".wb-tk");const wantT=!!(it.taskId&&S.tasks[it.taskId]);
     if(wantT&&!tb){tb=document.createElement("button");tb.type="button";tb.className="wb-tk";el.appendChild(tb)}else if(!wantT&&tb)tb.remove();
@@ -1226,21 +1461,37 @@ function wbRender(){
   let svg=all.filter(it=>!wbIsBox(it)).map(wbSvg).join("");
   const d=WB.drag,sw=1.5/WB.view.z;
   if(d&&d.mode==="create"){const x=Math.min(d.p0[0],d.p1[0]),y=Math.min(d.p0[1],d.p1[1]);svg+=`<rect x="${x}" y="${y}" width="${Math.abs(d.p1[0]-d.p0[0])}" height="${Math.abs(d.p1[1]-d.p0[1])}" fill="none" stroke="#C2410C" stroke-width="${sw}" stroke-dasharray="${6*sw} ${4*sw}"/>`}
-  if(d&&d.mode==="arrow"){const f=d.from&&wbGet(d.from);const a=f?wbEdge(f,d.p1):d.p0;svg+=arrowSvg(a,d.p1,"#5B6478",false,"")}
-  if(d&&d.mode==="pen"&&d.pts.length>1)svg+=`<polyline points="${d.pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#2F6FEB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(d&&d.mode==="arrow"){const f=d.from&&wbGet(d.from);const a=f?wbEdge(f,d.p1):d.p0;svg+=arrowSvg(a,d.p1,"#5B6478",false,"",{head:!d.line})}
+  if(d&&d.mode==="pen"&&d.pts.length>1)svg+=`<polyline points="${d.pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${WB.pen.c}" stroke-width="${WB.pen.hl?WB.pen.w*5:WB.pen.w}" ${WB.pen.hl?'opacity=".4" ':""}stroke-linecap="round" stroke-linejoin="round"/>`;
   $("#wb-svg").innerHTML=svg;
-  const em=$("#wb-empty");if(em)em.hidden=!(WB.loaded&&!WB.hideEmpty&&!Object.keys(WB.items).length&&!d);
+  const em=$("#wb-empty");if(em)em.hidden=!(WB.loaded&&((!WB.hideEmpty&&!Object.keys(WB.items).length&&!d)||WB.showTpl));
   wbCtx();
 }
 function wbCtx(){const el=$("#wb-ctx");if(!el)return;const ed=can("board.edit");const ids=[...WB.sel].filter(id=>WB.items[id]);
-  const sig=ids.join(",")+"|"+ids.map(id=>{const x=WB.items[id];return x.color+":"+(x.fs||"")+":"+(x.taskId||"")+":"+(x.text?1:0)}).join(",")+"|"+(WB.drag?1:0)+"|"+(WB.editing||"")+"|"+S.lang;
+  const sig=ids.join(",")+"|"+ids.map(id=>{const x=WB.items[id];return [x.type,x.color,x.fs,x.taskId,x.text?1:0,x.b,x.i,x.al,x.tc,x.lock,x.dash,x.head,x.sw].join(":")}).join(",")+"|"+(WB.drag?1:0)+"|"+(WB.editing||"")+"|"+S.lang;
   if(sig===WB.ctxSig)return;WB.ctxSig=sig;
   if(!ed||!ids.length||WB.drag){el.hidden=true;return}
-  const items=ids.map(wbGet);const pal=items.every(x=>x.type==="sticky")?STICKY:COLORS;const one=items.length===1?items[0]:null;let h="";
-  if(items.some(x=>x.type!=="text"))h+=pal.map(c=>`<button class="sw ${c===items[0].color?"on":""}" style="background:${c}" data-act="wb-color" data-c="${c}" aria-label="${t("color")}"></button>`).join("")+`<span class="sep"></span>`;
-  if(items.every(x=>x.type==="text"))h+=[16,22,32,48].map((s,k)=>`<button class="btn sm ${(+(one&&one.fs)||22)===s?"on":""}" data-act="wb-fs" data-s="${s}">${["S","M","L","XL"][k]}</button>`).join("")+`<span class="sep"></span>`;
-  if(one&&wbIsBox(one)&&(one.text||"").trim()&&can("task.create")&&!one.taskId)h+=`<button class="btn sm" data-act="wb-task">${ic("check")}${t("toTask")}</button>`;
-  h+=`<button class="icon-btn" data-act="wb-dup" title="${t("duplicate")} (Ctrl+D)" aria-label="${t("duplicate")}">${ic("copy")}</button><button class="icon-btn" data-act="wb-front" title="${t("toFront")}" aria-label="${t("toFront")}">${ic("up")}</button><button class="icon-btn" data-act="wb-del" title="Delete" aria-label="Delete">${ic("trash")}</button>`;
+  const items=ids.map(wbGet);const one=items.length===1?items[0]:null;const locked=items.every(x=>x.lock);let h="";
+  const sep='<span class="sep"></span>';const bt=(act,txt,tip,on,extra)=>`<button class="btn sm ${on?"on":""}" data-act="${act}" ${extra||""} title="${tip}" aria-label="${tip}">${txt}</button>`;
+  const boxes=items.filter(x=>wbIsBox(x)&&x.type!=="image"),lines=items.filter(x=>x.type==="arrow"),pens=items.filter(x=>x.type==="pen");
+  if(!locked){
+    const fillable=items.filter(x=>wbIsBox(x)&&x.type!=="text"&&x.type!=="image");
+    if(fillable.length||lines.length||pens.length){const pal=fillable.length&&fillable.every(x=>x.type==="sticky")?STICKY:(pens.length&&!fillable.length&&!lines.length?PEN_COLORS:COLORS);
+      h+=pal.map(c=>`<button class="sw ${c===items[0].color?"on":""}" style="background:${c}" data-act="wb-color" data-c="${c}" aria-label="${t("color")}"></button>`).join("")+sep}
+    if(boxes.length){const cur=Math.round(+boxes[0].fs||({text:22,sticky:16,frame:14})[boxes[0].type]||15);
+      h+=bt("wb-fsd","A−",L("Smaller text","تصغير الخط"),false,'data-d="-1"')+`<span class="fsv">${cur}</span>`+bt("wb-fsd","A+",L("Larger text","تكبير الخط"),false,'data-d="1"')
+       +bt("wb-st","<b>B</b>",L("Bold","عريض"),boxes.every(x=>x.b),'data-k="b"')+bt("wb-st","<i>I</i>",L("Italic","مائل"),boxes.every(x=>x.i),'data-k="i"')
+       +bt("wb-al",ic("alL"),L("Align left","يسار"),boxes.every(x=>x.al==="left"),'data-v="left"')+bt("wb-al",ic("alC"),L("Center","وسط"),boxes.every(x=>!x.al||x.al==="center")&&boxes.some(x=>x.type!=="text"),'data-v="center"')+bt("wb-al",ic("alR"),L("Align right","يمين"),boxes.every(x=>x.al==="right"),'data-v="right"')
+       +`<label class="wd-b wd-col" title="${L("Text color","لون النص")}"><span class="A">A</span><i style="background:${okColor(boxes[0].tc||"#1E1F24")}"></i><input type="color" data-wb="tc" value="${okColor(boxes[0].tc||"#1E1F24")}"></label>`+sep}
+    if(lines.length&&lines.length===items.length){const w=+lines[0].sw||2.5;
+      h+=[1.5,2.5,5].map(x=>bt("wb-sw",`<span style="display:inline-block;width:18px;border-top:${x}px solid currentColor;vertical-align:middle"></span>`,L("Thickness","السُمك"),w===x,`data-w="${x}"`)).join("")
+       +bt("wb-dash","┄",L("Dashed","منقّط"),lines.every(x=>x.dash))+bt("wb-head","➤",L("Arrowhead","رأس السهم"),lines.every(x=>x.head!==0&&x.head!==false))+sep}
+    if(pens.length&&pens.length===items.length)h+=[2,3,5,8].map(x=>bt("wb-sw",`${x}`,L("Thickness","السُمك"),(+pens[0].sw||3)===x,`data-w="${x}"`)).join("")+sep;
+    if(items.filter(x=>wbIsBox(x)&&x.type!=="frame").length>1)h+=`<select data-wb="align" aria-label="${L("Align","محاذاة")}"><option value="">${L("Align…","محاذاة…")}</option><option value="l">${L("Left","يسار")}</option><option value="c">${L("Center","وسط أفقي")}</option><option value="r">${L("Right","يمين")}</option><option value="t">${L("Top","أعلى")}</option><option value="m">${L("Middle","وسط رأسي")}</option><option value="b">${L("Bottom","أسفل")}</option><option value="dh">${L("Distribute horizontally","توزيع أفقي")}</option><option value="dv">${L("Distribute vertically","توزيع رأسي")}</option></select>`+sep;
+    if(one&&wbIsBox(one)&&one.type!=="image"&&(one.text||"").trim()&&can("task.create")&&!one.taskId)h+=`<button class="btn sm" data-act="wb-task">${ic("check")}${t("toTask")}</button>`;
+  }
+  h+=`<button class="icon-btn ${locked?"on":""}" data-act="wb-lock" title="${locked?L("Unlock","فك القفل"):L("Lock","قفل")}" aria-label="lock">${locked?"🔒":"🔓"}</button>`;
+  if(!locked)h+=`<button class="icon-btn" data-act="wb-dup" title="${t("duplicate")} (Ctrl+D)" aria-label="${t("duplicate")}">${ic("copy")}</button><button class="icon-btn" data-act="wb-front" title="${t("toFront")}" aria-label="${t("toFront")}">${ic("up")}</button><button class="icon-btn" data-act="wb-back" title="${L("Send to back","للخلف")}" aria-label="back">${ic("down")}</button><button class="icon-btn" data-act="wb-del" title="Delete" aria-label="Delete">${ic("trash")}</button>`;
   el.innerHTML=h;el.hidden=false}
 function toWorld(e){const r=$("#wb-canvas").getBoundingClientRect();return [(e.clientX-r.left-WB.view.x)/WB.view.z,(e.clientY-r.top-WB.view.y)/WB.view.z]}
 function wbPos(it){return it.type==="arrow"?{x1:+it.x1||0,y1:+it.y1||0,x2:+it.x2||0,y2:+it.y2||0}:{x:+it.x||0,y:+it.y||0}}
@@ -1251,21 +1502,21 @@ function wbDown(e){
   WB.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(WB.ptrs.size===2){const d=WB.drag;if(d&&d.start)Object.keys(d.start).forEach(k=>delete WB.local[k]);const [a,b]=[...WB.ptrs.values()];WB.drag={mode:"pinch",d0:Math.hypot(a.x-b.x,a.y-b.y)||1,z0:WB.view.z,c0:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},v0:Object.assign({},WB.view)};wbSched();return}
   if(WB.ptrs.size>2)return;
-  if(WB.editing)wbCommitEdit();
+  if(WB.editing)wbCommitEdit();if(WB.fly){WB.fly=null;wbFlyRender()}
   const ed=can("board.edit"),p=toWorld(e),tgEl=e.target.closest("[data-id]"),tg=tgEl&&WB.items[tgEl.dataset.id]?tgEl.dataset.id:null,handle=e.target.closest(".wb-h");
   if(e.button===1||WB.space||WB.tool==="hand"||!ed||(e.pointerType==="touch"&&WB.tool==="select"&&!tg)){WB.drag={mode:"pan",sx:e.clientX,sy:e.clientY,v0:Object.assign({},WB.view)};cv.classList.add("panning");e.preventDefault();return}
   if(e.button===2)return;
   const tool=WB.tool;
   if(tool==="select"){
-    if(handle&&tg){const it=wbGet(tg);WB.drag={mode:"resize",id:tg,p0:p,r0:{x:it.x,y:it.y,w:it.w,h:it.h},start:{[tg]:1}};return}
+    if(handle&&tg&&!(WB.items[tg]&&WB.items[tg].lock)){const it=wbGet(tg);WB.drag={mode:"resize",id:tg,p0:p,r0:{x:it.x,y:it.y,w:it.w,h:it.h},start:{[tg]:1}};return}
     if(tg){if(e.shiftKey){if(WB.sel.has(tg))WB.sel.delete(tg);else WB.sel.add(tg)}else if(!WB.sel.has(tg))WB.sel=new Set([tg]);
       const ids=new Set(WB.sel);[...WB.sel].forEach(s=>{const f=wbGet(s);if(f&&f.type==="frame")wbAll().forEach(o=>{if(o.id!==s&&o.type!=="frame"&&o.type!=="arrow"&&wbInside(o,f))ids.add(o.id)})});
-      const start={};ids.forEach(k=>{const it=wbGet(k);if(!it||(it.type==="arrow"&&(it.from||it.to)))return;start[k]=wbPos(it)});
+      const start={};ids.forEach(k=>{const it=wbGet(k);if(!it||it.lock||(it.type==="arrow"&&(it.from||it.to)))return;start[k]=wbPos(it)});
       WB.drag={mode:"move",p0:p,start,moved:false};wbSched();return}
     if(!e.shiftKey)WB.sel=new Set();WB.drag={mode:"marquee",p0:p,p1:p,base:new Set(WB.sel)};wbSched();return;
   }
   if(BOXES.includes(tool)){WB.drag={mode:"create",type:tool,p0:p,p1:p};return}
-  if(tool==="arrow"){WB.drag={mode:"arrow",from:tg&&wbIsBox(wbGet(tg))?tg:null,p0:p,p1:p};return}
+  if(tool==="arrow"||tool==="line"){WB.drag={mode:"arrow",line:tool==="line",from:tg&&wbIsBox(wbGet(tg))?tg:null,p0:p,p1:p};return}
   if(tool==="pen"){WB.drag={mode:"pen",pts:[[Math.round(p[0]),Math.round(p[1])]]}}
 }
 function wbMove(e){
@@ -1278,7 +1529,7 @@ function wbMove(e){
   const p=toWorld(e);
   if(d.mode==="move"){const dx=p[0]-d.p0[0],dy=p[1]-d.p0[1];if(!d.moved&&Math.hypot(dx,dy)*WB.view.z<3)return;d.moved=true;
     for(const [id,s] of Object.entries(d.start))WB.local[id]=("x1" in s)?{x1:Math.round(s.x1+dx),y1:Math.round(s.y1+dy),x2:Math.round(s.x2+dx),y2:Math.round(s.y2+dy)}:{x:Math.round(s.x+dx),y:Math.round(s.y+dy)}}
-  else if(d.mode==="resize"){const it=WB.items[d.id];const min=it&&it.type==="frame"?120:40;WB.local[d.id]={w:Math.round(Math.max(min,d.r0.w+p[0]-d.p0[0])),h:Math.round(Math.max(30,d.r0.h+p[1]-d.p0[1]))}}
+  else if(d.mode==="resize"){const it=WB.items[d.id];const min=it&&it.type==="frame"?120:40;const w=Math.round(Math.max(min,d.r0.w+p[0]-d.p0[0]));let h=Math.round(Math.max(30,d.r0.h+p[1]-d.p0[1]));if(it&&(it.type==="image"||e.shiftKey)&&d.r0.w)h=Math.max(20,Math.round(w*d.r0.h/d.r0.w));WB.local[d.id]={w,h}}
   else if(d.mode==="marquee"){d.p1=p;const x1=Math.min(d.p0[0],p[0]),y1=Math.min(d.p0[1],p[1]),x2=Math.max(d.p0[0],p[0]),y2=Math.max(d.p0[1],p[1]);const s=new Set(d.base);
     wbAll().forEach(it=>{let b;if(it.type==="arrow"){const [a,c]=wbArrowPts(it);b=[Math.min(a[0],c[0]),Math.min(a[1],c[1]),Math.max(a[0],c[0]),Math.max(a[1],c[1])]}else b=[+it.x,+it.y,+it.x+(+it.w||0),+it.y+(+it.h||0)];if(b[0]<x2&&b[2]>x1&&b[1]<y2&&b[3]>y1)s.add(it.id)});WB.sel=s;
     const m=$("#wb-marquee");m.hidden=false;m.style.left=(x1*WB.view.z+WB.view.x)+"px";m.style.top=(y1*WB.view.z+WB.view.y)+"px";m.style.width=((x2-x1)*WB.view.z)+"px";m.style.height=((y2-y1)*WB.view.z)+"px"}
@@ -1300,15 +1551,16 @@ function wbUp(e){
     if(w*WB.view.z<12&&h*WB.view.z<12){w=df[0];h=df[1];x=a[0]-(d.type==="text"?8:w/2);y=a[1]-h/2}else{if(d.type==="sticky"){w=Math.max(80,w);h=Math.max(80,h)}h=Math.max(30,h);w=Math.max(40,w)}
     const id=wbNew(d.type,x,y,w,h);WB.sel=new Set([id]);wbSetTool("select");if(d.type!=="rect"&&d.type!=="ellipse")wbEditSoon(id)}
   else if(d.mode==="arrow"){const el=document.elementFromPoint(e.clientX,e.clientY);const te=el&&el.closest&&el.closest(".wb-item");let to=te&&WB.items[te.dataset.id]?te.dataset.id:null;if(to===d.from)to=null;
-    if(d.from||to||Math.hypot(d.p1[0]-d.p0[0],d.p1[1]-d.p0[1])*WB.view.z>=12){const id="i"+newId();wbPut(id,{type:"arrow",from:d.from,to,x1:Math.round(d.p0[0]),y1:Math.round(d.p0[1]),x2:Math.round(d.p1[0]),y2:Math.round(d.p1[1]),color:"#5B6478",z:wbMaxZ()+1,by:S.uid||"",at:Date.now()});WB.sel=new Set([id])}}
+    if(d.from||to||Math.hypot(d.p1[0]-d.p0[0],d.p1[1]-d.p0[1])*WB.view.z>=12){const id="i"+newId();wbPut(id,{type:"arrow",head:d.line?0:1,from:d.from,to,x1:Math.round(d.p0[0]),y1:Math.round(d.p0[1]),x2:Math.round(d.p1[0]),y2:Math.round(d.p1[1]),color:"#5B6478",z:wbMaxZ()+1,by:S.uid||"",at:Date.now()});WB.sel=new Set([id])}}
   else if(d.mode==="pen"&&d.pts.length>1){let pts=d.pts;if(pts.length>600){const k=Math.ceil(pts.length/600);pts=pts.filter((_,i)=>i%k===0||i===pts.length-1)}
     const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const x=Math.min(...xs),y=Math.min(...ys);const flat=[];pts.forEach(p=>flat.push(p[0]-x,p[1]-y));
-    wbPut("i"+newId(),{type:"pen",x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y,pts:flat,color:"#2F6FEB",sw:3,z:wbMaxZ()+1,by:S.uid||"",at:Date.now()})}
+    wbPut("i"+newId(),{type:"pen",x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y,pts:flat,color:WB.pen.c,sw:WB.pen.hl?WB.pen.w*5:WB.pen.w,hl:WB.pen.hl?1:0,z:WB.pen.hl?wbMaxZ()+1:wbMaxZ()+1,by:S.uid||"",at:Date.now()})}
   wbSched();
 }
 function wbZoomAt(f,cx,cy){const v=WB.view;const z=Math.max(0.1,Math.min(4,v.z*f));const wx=(cx-v.x)/v.z,wy=(cy-v.y)/v.z;WB.view={z,x:cx-wx*z,y:cy-wy*z};wbApplyView()}
 function wbZoomCenter(f){const cv=$("#wb-canvas");if(!cv)return;const r=cv.getBoundingClientRect();wbZoomAt(f,r.width/2,r.height/2)}
-function wbWheel(e){e.preventDefault();const r=$("#wb-canvas").getBoundingClientRect();if(e.ctrlKey||e.metaKey)wbZoomAt(Math.exp(-e.deltaY*0.0025),e.clientX-r.left,e.clientY-r.top);else{WB.view.x-=e.deltaX;WB.view.y-=e.deltaY;wbApplyView()}}
+function wbWheel(e){e.preventDefault();const r=$("#wb-canvas").getBoundingClientRect();const mw=!e.ctrlKey&&!e.metaKey&&e.deltaX===0&&(e.deltaMode===1||(Math.abs(e.deltaY)>=100&&Number.isInteger(e.deltaY)));
+  if(e.ctrlKey||e.metaKey||mw)wbZoomAt(Math.exp(-e.deltaY*(mw?0.0015:0.0025)),e.clientX-r.left,e.clientY-r.top);else{WB.view.x-=e.deltaX;WB.view.y-=e.deltaY;wbApplyView()}}
 function wbBounds(){let x1=Infinity,y1=Infinity,x2=-Infinity,y2=-Infinity;wbAll().forEach(it=>{let b;if(it.type==="arrow"){const [a,c]=wbArrowPts(it);b=[Math.min(a[0],c[0]),Math.min(a[1],c[1]),Math.max(a[0],c[0]),Math.max(a[1],c[1])]}else b=[+it.x||0,+it.y||0,(+it.x||0)+(+it.w||0),(+it.y||0)+(+it.h||0)];
   if(it.type==="frame")b[1]-=26;x1=Math.min(x1,b[0]);y1=Math.min(y1,b[1]);x2=Math.max(x2,b[2]);y2=Math.max(y2,b[3])});return x1===Infinity?null:[x1,y1,x2,y2]}
 function wbFit(){const cv=$("#wb-canvas");if(!cv)return;const r=cv.getBoundingClientRect();const b=wbBounds();if(!b){WB.view={x:r.width/2,y:r.height/2,z:1};wbApplyView();return}
@@ -1316,14 +1568,26 @@ function wbFit(){const cv=$("#wb-canvas");if(!cv)return;const r=cv.getBoundingCl
   WB.view={z,x:r.width/2-(b[0]+b[2])/2*z,y:r.height/2-(b[1]+b[3])/2*z};wbApplyView()}
 function wbDbl(e){if(!can("board.edit"))return;const tg=e.target.closest(".wb-item");if(tg&&WB.items[tg.dataset.id]){wbStartEdit(tg.dataset.id);return}
   if(e.target.closest("[data-id]"))return;const p=toWorld(e);const id=wbNew("sticky",p[0]-90,p[1]-90,180,180);WB.sel=new Set([id]);wbEditSoon(id)}
-function wbStartEdit(id){const el=WB.els[id];if(!el||!can("board.edit"))return;if(WB.editing&&WB.editing!==id)wbCommitEdit();WB.editing=id;WB.sel=new Set([id]);const tx=el.firstChild;tx.contentEditable="plaintext-only";if(tx.contentEditable!=="plaintext-only")tx.contentEditable="true";tx.focus();
+function wbStartEdit(id){const el=WB.els[id];if(!el||!can("board.edit")||(WB.items[id]&&(WB.items[id].type==="image"||WB.items[id].lock)))return;if(WB.editing&&WB.editing!==id)wbCommitEdit();WB.editing=id;WB.sel=new Set([id]);const tx=wbTx(el);tx.contentEditable="plaintext-only";if(tx.contentEditable!=="plaintext-only")tx.contentEditable="true";tx.focus();
   const r=document.createRange();r.selectNodeContents(tx);const s=getSelection();s.removeAllRanges();s.addRange(r);wbSched()}
 function wbCommitEdit(){const id=WB.editing;if(!id)return;WB.editing=null;const el=WB.els[id];
-  if(el){const tx=el.firstChild;tx.contentEditable="false";const v=tx.textContent.slice(0,3000);const it=WB.items[id];
+  if(el){const tx=wbTx(el);tx.contentEditable="false";const v=tx.textContent.slice(0,3000);const it=WB.items[id];
     if(it){const data={};if(v!==(it.text||""))data.text=v;if(it.type==="text"&&tx.scrollHeight+4>(+it.h||0))data.h=tx.scrollHeight+4;if(Object.keys(data).length)wbPatch(id,data)}}
   wbSched()}
-function wbSetTool(tool){WB.tool=tool;const cv=$("#wb-canvas");if(cv)cv.className="wb-canvas tool-"+tool;document.querySelectorAll(".wb-tools [data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===tool))}
-function wbDeleteSel(){if(!can("board.edit"))return;const ids=new Set(WB.sel);Object.entries(WB.items).forEach(([id,it])=>{if(it.type==="arrow"&&(ids.has(it.from)||ids.has(it.to)))ids.add(id)});ids.forEach(wbDel);WB.sel=new Set()}
+function wbSetTool(tool){WB.tool=tool;WB.fly=null;const cv=$("#wb-canvas");if(cv)cv.className="wb-canvas tool-"+tool;wbToolbarState()}
+function wbGrp(t){return SVGSHAPES[t]||t==="rect"||t==="rrect"||t==="ellipse"?"shapes":(t==="arrow"||t==="line")?"lines":t}
+function wbToolbarState(){document.querySelectorAll(".wb-tools [data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===wbGrp(WB.tool)));document.querySelectorAll(".wb-tools [data-f]").forEach(b=>b.classList.toggle("on",b.dataset.f===wbGrp(WB.tool)||WB.fly===b.dataset.f));wbFlyRender()}
+function wbShapeIcon(k){if(k==="rect")return '<rect x="3" y="5" width="18" height="14" rx="1"/>';if(k==="rrect")return '<rect x="3" y="5" width="18" height="14" rx="6"/>';if(k==="ellipse")return '<ellipse cx="12" cy="12" rx="9" ry="7"/>';
+  return `<polygon points="${SVGSHAPES[k].split(" ").map(p=>p.split(",").map(v=>(+v*0.2+2).toFixed(1)).join(",")).join(" ")}"/>`}
+function wbFlyRender(){const f=$("#wb-fly");if(!f)return;if(!WB.fly||!can("board.edit")){f.hidden=true;f.innerHTML="";return}
+  let h="";const svg=(inner)=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">${inner}</svg>`;
+  if(WB.fly==="shapes")h=SHAPE_LIST.map(k=>`<button data-act="wb-tool" data-t="${k}" class="${WB.tool===k?"on":""}" aria-label="${k}">${svg(wbShapeIcon(k))}</button>`).join("");
+  else if(WB.fly==="lines")h=`<button data-act="wb-tool" data-t="arrow" class="${WB.tool==="arrow"?"on":""}" title="${L("Arrow","سهم")}">${svg('<path d="M4 19 19 5M10 5h9v9"/>')}</button><button data-act="wb-tool" data-t="line" class="${WB.tool==="line"?"on":""}" title="${L("Line","خط")}">${svg('<path d="M4 19 20 5"/>')}</button>`;
+  else if(WB.fly==="pen")h=`<div class="fl-row"><button data-act="wb-pen" data-k="pen" class="${!WB.pen.hl&&WB.tool==="pen"?"on":""}">${ic("pen")}${L("Pen","قلم")}</button><button data-act="wb-pen" data-k="hl" class="${WB.pen.hl&&WB.tool==="pen"?"on":""}">▬ ${L("Highlighter","هايلايتر")}</button></div>
+    <div class="fl-row">${PEN_COLORS.map(c=>`<button class="sw ${WB.pen.c===c?"on":""}" style="background:${c}" data-act="wb-pen-c" data-c="${c}" aria-label="${c}"></button>`).join("")}</div>
+    <div class="fl-row">${[2,3,5,8].map(w=>`<button class="${WB.pen.w===w?"on":""}" data-act="wb-pen-w" data-w="${w}"><span style="display:block;width:22px;border-top:${w}px solid currentColor"></span></button>`).join("")}</div>`;
+  f.innerHTML=h;f.hidden=false;f.className="wb-fly fly-"+WB.fly;const sec=f.parentElement,b=document.querySelector(`.wb-tools [data-f="${WB.fly}"]`);if(b&&sec){const r=b.getBoundingClientRect(),s=sec.getBoundingClientRect();f.style.top=(r.top-s.top-4)+"px"}}
+function wbDeleteSel(){if(!can("board.edit"))return;const ids=new Set([...WB.sel].filter(k=>!(WB.items[k]&&WB.items[k].lock)));Object.entries(WB.items).forEach(([id,it])=>{if(it.type==="arrow"&&(ids.has(it.from)||ids.has(it.to)))ids.add(id)});ids.forEach(wbDel);WB.sel=new Set([...WB.sel].filter(k=>!ids.has(k)))}
 function wbDuplicate(){if(!can("board.edit"))return;const ids=[...WB.sel].filter(k=>WB.items[k]);const map={};ids.forEach(k=>{map[k]="i"+newId()+Math.random().toString(36).slice(2,5)});let z=wbMaxZ();const ns=new Set();
   ids.forEach(k=>{const it=JSON.parse(JSON.stringify(WB.items[k]));if(it.type==="arrow"){if((it.from&&!map[it.from])||(it.to&&!map[it.to]))return;it.from=it.from?map[it.from]:null;it.to=it.to?map[it.to]:null;it.x1=(+it.x1||0)+30;it.y1=(+it.y1||0)+30;it.x2=(+it.x2||0)+30;it.y2=(+it.y2||0)+30}else{it.x=(+it.x||0)+30;it.y=(+it.y||0)+30}
     delete it.taskId;it.z=++z;it.at=Date.now();it.by=S.uid||"";wbPut(map[k],it);ns.add(map[k])});WB.sel=ns}
@@ -1338,14 +1602,25 @@ function wbKey(e){
   if(e.key.startsWith("Arrow")&&ed&&WB.sel.size){e.preventDefault();const st=e.shiftKey?40:8,dx=e.key==="ArrowLeft"?-st:e.key==="ArrowRight"?st:0,dy=e.key==="ArrowUp"?-st:e.key==="ArrowDown"?st:0;
     [...WB.sel].forEach(id=>{const it=WB.items[id];if(!it)return;if(it.type==="arrow"){if(!it.from&&!it.to)wbPatch(id,{x1:(+it.x1||0)+dx,y1:(+it.y1||0)+dy,x2:(+it.x2||0)+dx,y2:(+it.y2||0)+dy})}else wbPatch(id,{x:(+it.x||0)+dx,y:(+it.y||0)+dy})});return true}
   if(mod&&k==="c"&&WB.sel.size){WB.clip=[...WB.sel].filter(i=>WB.items[i]).map(i=>JSON.parse(JSON.stringify(WB.items[i])));WB.clipIds=[...WB.sel];return true}
-  if(mod&&k==="v"&&ed&&WB.clip&&WB.clip.length){e.preventDefault();WB.sel=new Set(WB.clipIds.filter(i=>WB.items[i]));wbDuplicate();return true}
+  if(mod&&k==="z"&&ed){e.preventDefault();e.shiftKey?wbRedo():wbUndo();return true}
+  if(mod&&k==="y"&&ed){e.preventDefault();wbRedo();return true}
+  if(!mod&&!e.altKey&&k==="i"&&ed){const f=$("#wb-file");if(f){f.click();return true}}
   if(mod&&k==="d"&&ed){e.preventDefault();wbDuplicate();return true}
   if(mod&&k==="a"){e.preventDefault();WB.sel=new Set(Object.keys(WB.items));wbSched();return true}
   if(mod&&(k==="="||k==="+")){e.preventDefault();wbZoomCenter(1.2);return true}
   if(mod&&k==="-"){e.preventDefault();wbZoomCenter(1/1.2);return true}
   if(mod&&k==="0"){e.preventDefault();wbFit();return true}
-  if(!mod&&!e.altKey){const map={v:"select",h:"hand",n:"sticky",r:"rect",o:"ellipse",t:"text",a:"arrow",p:"pen",f:"frame"};if(map[k]&&(ed||k==="v"||k==="h")){wbSetTool(map[k]);return true}}
+  if(!mod&&!e.altKey){const map={v:"select",h:"hand",n:"sticky",r:"rect",o:"ellipse",t:"text",a:"arrow",l:"line",p:"pen",f:"frame",d:"diamond",s:"rrect"};if(map[k]&&(ed||k==="v"||k==="h")){wbSetTool(map[k]);return true}}
   return false}
+async function wbAddImage(file,at){if(!can("board.edit")||!WB.id||!file)return;
+  try{const d=await wdImgData(file,1400);const w=Math.min(480,d.w),h=Math.round(w*d.h/d.w);const cv=$("#wb-canvas"),r=cv.getBoundingClientRect();
+    const c=at||[(r.width/2-WB.view.x)/WB.view.z,(r.height/2-WB.view.y)/WB.view.z];const id=wbNew("image",c[0]-w/2,c[1]-h/2,w,h,{src:d.url,color:""});WB.sel=new Set([id]);WB.hideEmpty=true;wbSetTool("select");wbSched()}
+  catch(e){toast(L("Couldn't add this image (use PNG, JPG, GIF or WebP).","مقدرتش أضيف الصورة (استخدم PNG أو JPG أو GIF أو WebP)."))}}
+function wbAlign(k){const its=[...WB.sel].map(wbGet).filter(x=>x&&wbIsBox(x)&&x.type!=="frame"&&!x.lock);if(its.length<2)return;
+  const Lx=Math.min(...its.map(x=>x.x)),Rx=Math.max(...its.map(x=>x.x+x.w)),Ty=Math.min(...its.map(x=>x.y)),By=Math.max(...its.map(x=>x.y+x.h));
+  if(k==="dh"||k==="dv"){if(its.length<3)return;const H=k==="dh";const a=its.slice().sort((p,q)=>H?p.x-q.x:p.y-q.y);const tot=H?Rx-Lx:By-Ty;const sz=a.reduce((n,x)=>n+(H?x.w:x.h),0);const gap=(tot-sz)/(a.length-1);let pos=H?Lx:Ty;a.forEach(x=>{wbPatch(x.id,H?{x:Math.round(pos)}:{y:Math.round(pos)});pos+=(H?x.w:x.h)+gap});return}
+  its.forEach(x=>{const d={};if(k==="l")d.x=Lx;if(k==="r")d.x=Rx-x.w;if(k==="c")d.x=Math.round((Lx+Rx)/2-x.w/2);if(k==="t")d.y=Ty;if(k==="b")d.y=By-x.h;if(k==="m")d.y=Math.round((Ty+By)/2-x.h/2);wbPatch(x.id,d)})}
+function wbSelItems(f){return [...WB.sel].map(k=>WB.items[k]?Object.assign({id:k},WB.items[k]):null).filter(x=>x&&(!f||f(x)))}
 function wbPeers(){const box=$("#wb-cursors"),pp=$("#wb-peers");if(!box)return;const all=WB.room?WB.room.peers():[];const others=all.filter(p=>!p.isMe&&p.kind==="viewer");
   const need=[...new Set(others.map(p=>p.by).filter(b=>b&&!(b in WB.names)))];
   if(need.length&&USER){need.forEach(b=>{WB.names[b]=""});USER.profiles(need).then(ps=>{need.forEach(b=>{WB.names[b]=(ps[b]&&ps[b].name)||""});wbPeers()}).catch(()=>{})}
@@ -1363,7 +1638,7 @@ function wbTemplateItems(kind){const out=[];let z=0;const now=Date.now();
   if(kind==="retro"){N("text",-640,-320,600,50,{text:L("Project retro","مراجعة المشروع")});[[L("Went well","مشي كويس"),STICKY[3]],[L("To improve","محتاج يتحسن"),STICKY[2]],[L("Action items","الخطوات الجاية"),STICKY[4]]].forEach(([lb,c],i)=>{const x=-640+i*430;N("frame",x,-230,400,500,{text:lb});N("sticky",x+30,-190,160,160,{color:c});N("sticky",x+210,-190,160,160,{color:c})})}
   if(kind==="mood"){N("text",-540,-360,600,50,{text:L("Moodboard","لوحة الإلهام")});L(["Colour","Typography","Imagery","Texture","References","Tone of voice"],["الألوان","الخطوط","الصور","الخامات","مراجع","نبرة الصوت"]).forEach((lb,i)=>{N("frame",-540+(i%3)*370,-270+Math.floor(i/3)*300,340,250,{text:lb})})}
   return out}
-function wbTemplate(kind){if(!can("board.edit"))return;const z0=wbMaxZ();wbTemplateItems(kind).forEach(([id,d])=>{d.z+=z0;wbPut(id,d)});WB.fitted=true;setTimeout(wbFit,400)}
+function wbTemplate(kind){if(!can("board.edit"))return;WB.showTpl=false;WB.hideEmpty=true;const z0=wbMaxZ();wbTemplateItems(kind).forEach(([id,d])=>{d.z+=z0;wbPut(id,d)});WB.fitted=true;setTimeout(wbFit,400)}
 
 /* ================= drawer ================= */
 function openTask(id){
@@ -1576,11 +1851,27 @@ document.addEventListener("click",e=>{
       case "wb":go("board");S.boardId=id;break;
       case "new-board":{if(!can("board.edit"))return;const nb="wb-"+newId();put("boards",nb,{title:"",createdAt:Date.now(),updatedAt:Date.now()});go("board");S.boardId=nb;break}
       case "wb-tool":wbSetTool(a.dataset.t);return;
+      case "wb-fly":{const f=a.dataset.f;if(f==="pen"){wbSetTool("pen");WB.fly="pen"}else WB.fly=WB.fly===f?null:f;wbToolbarState();return}
+      case "wb-pen":WB.pen.hl=a.dataset.k==="hl";wbSetTool("pen");WB.fly="pen";wbToolbarState();return;
+      case "wb-pen-c":WB.pen.c=a.dataset.c;wbSetTool("pen");WB.fly="pen";wbToolbarState();return;
+      case "wb-pen-w":WB.pen.w=+a.dataset.w;wbSetTool("pen");WB.fly="pen";wbToolbarState();return;
+      case "wb-img":{const f=$("#wb-file");if(f)f.click();return}
+      case "wb-tpl-open":WB.showTpl=true;wbRender();return;
+      case "wb-undo":wbUndo();return;
+      case "wb-redo":wbRedo();return;
+      case "wb-back":{const m=wbAll().reduce((n,i)=>Math.min(n,+i.z||0),0);let z=m-wbSelItems().length;wbSelItems().forEach(x=>wbPatch(x.id,{z:z++}));return}
+      case "wb-lock":{const its=wbSelItems();const to=!its.every(x=>x.lock);its.forEach(x=>wbPatch(x.id,{lock:to?1:0}));return}
+      case "wb-fsd":{const d=+a.dataset.d;wbSelItems(x=>wbIsBox(x)&&x.type!=="image").forEach(x=>{const cur=+x.fs||({text:22,sticky:16,frame:14})[x.type]||15;wbPatch(x.id,{fs:Math.max(8,Math.min(160,Math.round(d>0?cur*1.15+0.5:cur/1.15-0.5)))})});return}
+      case "wb-st":{const k=a.dataset.k;const its=wbSelItems(x=>wbIsBox(x)&&x.type!=="image");const to=!its.every(x=>x[k]);its.forEach(x=>wbPatch(x.id,{[k]:to?1:0}));return}
+      case "wb-al":wbSelItems(x=>wbIsBox(x)&&x.type!=="image").forEach(x=>wbPatch(x.id,{al:a.dataset.v}));return;
+      case "wb-sw":wbSelItems(x=>x.type==="arrow"||x.type==="pen").forEach(x=>wbPatch(x.id,{sw:+a.dataset.w}));return;
+      case "wb-dash":{const its=wbSelItems(x=>x.type==="arrow");const to=!its.every(x=>x.dash);its.forEach(x=>wbPatch(x.id,{dash:to?1:0}));return}
+      case "wb-head":{const its=wbSelItems(x=>x.type==="arrow");const on=its.every(x=>x.head!==0&&x.head!==false);its.forEach(x=>wbPatch(x.id,{head:on?0:1}));return}
       case "wb-zoom":wbZoomCenter(a.dataset.d==="1"?1.2:1/1.2);return;
       case "wb-fit":wbFit();return;
       case "wb-tpl":wbTemplate(a.dataset.v);return;
-      case "wb-blank":WB.hideEmpty=true;wbRender();return;
-      case "wb-color":{const c=a.dataset.c;[...WB.sel].forEach(k=>{const it=WB.items[k];if(it&&it.type!=="text")wbPatch(k,{color:c})});if(STICKY.includes(c))WB.lastSticky=c;else WB.lastShape=c;return}
+      case "wb-blank":WB.hideEmpty=true;WB.showTpl=false;wbRender();return;
+      case "wb-color":{const c=a.dataset.c;[...WB.sel].forEach(k=>{const it=WB.items[k];if(it&&it.type!=="text"&&it.type!=="image")wbPatch(k,{color:c})});if(STICKY.includes(c))WB.lastSticky=c;else WB.lastShape=c;return}
       case "wb-fs":[...WB.sel].forEach(k=>{if(WB.items[k]&&WB.items[k].type==="text")wbPatch(k,{fs:+a.dataset.s})});return;
       case "wb-dup":wbDuplicate();return;
       case "wb-front":{let z=wbMaxZ();[...WB.sel].forEach(k=>wbPatch(k,{z:++z}));return}
@@ -1636,7 +1927,7 @@ document.addEventListener("keydown",e=>{
   const qa=e.target.closest&&e.target.closest("[data-qa]");
   if(qa&&e.key==="Enter"){const v=qa.value.trim();if(!v||!S.projectId)return;createTask({title:v,projectId:S.projectId,status:qa.dataset.qa});qa.value="";return}
   if(e.target.id==="d-subadd"&&e.key==="Enter"){const v=e.target.value.trim();const par=S.tasks[S.openTask];if(!v||!par)return;createTask({title:v,projectId:par.projectId,parentId:S.openTask});e.target.value="";return}
-  if(e.target.id==="doc-title"&&e.key==="Enter"){e.preventDefault();const f=document.querySelector("#doc-editor .bt");if(f)setCaret(f,0);return}
+  if(e.target.id==="doc-title"&&e.key==="Enter"){e.preventDefault();const f=document.getElementById("wd-paper");if(f){f.focus();setCaretIn(f.firstChild||f)}return}
   if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("card")){openTask(e.target.dataset.task);return}
   if(e.target.id==="d-ctext"&&e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();$("#d-cform").requestSubmit()}
 });
@@ -1866,9 +2157,9 @@ async function sbStart(session){
 async function sbBoot(){
   S.backend="sb";S.authMode="signin";
   Object.assign(T.en,{emailHint:"Their work email. Save, then use Send invite: they get an email to set a password and sign in with this role. Or they can sign up themselves with this email.",
-    linkAcc:"Linked account",linkHint:"Pick someone who already has a Workroom account. Usually not needed: matching email links automatically."});
+    linkAcc:"Linked account",linkHint:"Pick someone who already has a Consilia Agency account. Usually not needed: matching email links automatically."});
   Object.assign(T.ar,{emailHint:"إيميل الشغل بتاعه. احفظ، وبعدين اضغط «إرسال دعوة»: هيوصله إيميل يعمل منه باسورد ويدخل بالدور ده. أو يقدر يعمل حساب بنفسه بنفس الإيميل.",
-    linkAcc:"الحساب المرتبط",linkHint:"اختار حد عنده حساب على Workroom بالفعل. غالبًا مش محتاج: الإيميل المطابق بيتربط تلقائيًا."});
+    linkAcc:"الحساب المرتبط",linkHint:"اختار حد عنده حساب على Consilia Agency بالفعل. غالبًا مش محتاج: الإيميل المطابق بيتربط تلقائيًا."});
   SB=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}});
   if(URL_TYPE==="recovery"||URL_TYPE==="invite")S.authView="setpw";
   SB.auth.onAuthStateChange((ev,session)=>{
