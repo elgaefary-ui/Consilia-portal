@@ -537,6 +537,7 @@ body.dragging-task .nav[data-drop-proj]{outline:1px dashed var(--line);outline-o
 .modal form{display:flex;flex-direction:column;gap:14px;padding:18px}
 .modal h2{font-size:18px}
 .fl{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+.pw-wrap{position:relative;display:block}.pw-wrap input{width:100%;padding-inline-end:40px}.pw-eye{position:absolute;inset-block:0;inset-inline-end:0;width:38px;border:0;background:none;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.pw-eye:hover,.pw-eye.on{color:var(--accent)}
 .fl input,.fl select{height:38px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:var(--panel);color:var(--ink)}
 .fl small{font-size:12px}
 .fl-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -891,16 +892,16 @@ function gateHTML(st){
     body=`<div><h1>${h[0]}</h1><p style="margin-top:6px">${h[1]}</p></div>
     <form id="g-login" class="g-list" novalidate>
       ${md==="signup"?`<label class="fl">${t("gName")}<input id="g-name" maxlength="60" autocomplete="name"></label>`:""}
-      <label class="fl">${t("email")}<input id="g-email" type="email" maxlength="120" dir="ltr" autocomplete="email"></label>
-      ${md!=="forgot"?`<label class="fl">${t("authPassword")}<input id="g-pw" type="password" dir="ltr" maxlength="72" autocomplete="${md==="signup"?"new-password":"current-password"}"></label>`:""}
+      <label class="fl">${t("email")}<input id="g-email" name="email" type="email" maxlength="120" dir="ltr" list="g-emails" value="${esc(S.authEmail||(md==="signin"?rememberedEmails()[0]||"":""))}" autocomplete="${md==="signup"?"email":"username"}" autocapitalize="off" spellcheck="false"><datalist id="g-emails">${rememberedEmails().map(x=>`<option value="${esc(x)}"></option>`).join("")}</datalist></label>
+      ${md!=="forgot"?pwField("g-pw",md==="signup"?"new-password":"current-password",t("authPassword")):""}
       <div class="err" id="g-err"></div><div class="g-state" id="g-msg" hidden></div>
       <button class="btn primary" type="submit">${md==="signup"?t("authSignUp"):md==="forgot"?t("authSendReset"):t("authSignIn")}</button>
     </form>
     <div class="g-links">${md==="signin"?`<button class="btn ghost sm" data-act="auth-mode" data-mode="forgot">${t("authForgot")}</button><button class="btn ghost sm" data-act="auth-mode" data-mode="signup">${t("authNoAcc")}</button>`
       :md==="signup"?`<button class="btn ghost sm" data-act="auth-mode" data-mode="signin">${t("authHaveAcc")}</button>`:`<button class="btn ghost sm" data-act="auth-mode" data-mode="signin">${t("authBack")}</button>`}</div>`}
   else if(st==="setpw")body=`<div><h1>${t("authSetPwH")}</h1><p style="margin-top:6px">${t("authSetPwP")}</p></div>${meIdHTML()}
-    <form id="g-setpw" class="g-list" novalidate><label class="fl">${t("authPassword")}<input id="g-pw" type="password" dir="ltr" maxlength="72" autocomplete="new-password"></label>
-    <label class="fl">${t("authPassword2")}<input id="g-pw2" type="password" dir="ltr" maxlength="72" autocomplete="new-password"></label><div class="err" id="g-err"></div>
+    <form id="g-setpw" class="g-list" novalidate>${pwField("g-pw","new-password",t("authPassword"))}
+    ${pwField("g-pw2","new-password",t("authPassword2"))}<div class="err" id="g-err"></div>
     <button class="btn primary" type="submit">${t("authSave")}</button></form>`;
   else if(st==="signedout")body=`<div><h1>${t("gOutH")}</h1><p style="margin-top:6px">${t("gOutP")}</p></div>`;
   else if(st==="nowrite")body=`<div><h1>${t("gNoWriteH")}</h1><p style="margin-top:6px">${t("gNoWriteP")}</p></div>${meIdHTML()}`;
@@ -1187,7 +1188,7 @@ function boardHTML(){
 }
 function stageSelect(x,attrs){const w=wfOf(x);const cur=w.stages[stageIdx(x)].k;return `<select class="sel" ${attrs} aria-label="${t("stage")}" ${can("task.edit")?"":"disabled"}>${w.stages.map(s=>`<option value="${esc(s.k)}" ${s.k===cur?"selected":""}>${esc(s.name)}</option>`).join("")}</select>`}
 function fieldDisplay(f,v){if(v==null||v==="")return "—";if(f.type==="checkbox")return v?"✓":"—";if(f.type==="date")return esc(fmtDate(v));if(f.type==="person")return S.members[v]?esc(S.members[v].name):"—";if(f.type==="url")return /^https:\/\//.test(v)?`<a href="${esc(v)}" target="_blank" rel="noopener">${ic("link")}</a>`:esc(v);if(f.type==="number")return esc(nf(v));return esc(v)}
-Object.assign(I,{chev:'<path d="M9 6l6 6-6 6"/>',gantt:'<path d="M3 5h9M7 12h11M5 19h8"/><path d="M3 3v18" opacity=".5"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',usr:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/>',flag:'<path d="M5 21V4M5 5h12l-2 4 2 4H5"/>',dots:'<circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/>',hash:'<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>',star:'<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',lst:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'});
+Object.assign(I,{eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',eyeoff:'<path d="M3 3l18 18M10.6 5.2A10 10 0 0112 5c6.4 0 10 7 10 7a17 17 0 01-3.2 4M6.5 6.6A17 17 0 002 12s3.6 7 10 7a9.8 9.8 0 004.3-1"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/>',chev:'<path d="M9 6l6 6-6 6"/>',gantt:'<path d="M3 5h9M7 12h11M5 19h8"/><path d="M3 3v18" opacity=".5"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',usr:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/>',flag:'<path d="M5 21V4M5 5h12l-2 4 2 4H5"/>',dots:'<circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/>',hash:'<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>',star:'<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',lst:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'});
 function hueOf(str){let h=0;String(str).split("").forEach(c=>{h=(h*31+c.charCodeAt(0))%360});return `hsl(${h} 55% 48%)`}
 function pillHTML(label,color,dot){return `<span class="pill" style="--pc:${okColor(color)}">${dot?'<i class="pd"></i>':""}${esc(label)}</span>`}
 function fieldCell(f,v){if(v==null||v==="")return "";
@@ -2382,6 +2383,12 @@ async function sbInvite(memberId,d){
     if(data&&data.invited)toast(t("inviteSent"))}
   catch(e){toast(t("inviteFail")+(why?" — "+String(why).slice(0,140):""))}}
 const siteUrl=()=>CFG.siteUrl||(location.origin+location.pathname);
+function rememberedEmails(){try{const a=JSON.parse(localStorage.getItem("consilia.emails")||"[]");return Array.isArray(a)?a.filter(x=>typeof x==="string").slice(0,6):[]}catch(x){return[]}}
+function rememberEmail(e){try{if(!e)return;const a=[e].concat(rememberedEmails().filter(x=>x!==e)).slice(0,6);localStorage.setItem("consilia.emails",JSON.stringify(a))}catch(x){}}
+function forgetEmail(e){try{localStorage.setItem("consilia.emails",JSON.stringify(rememberedEmails().filter(x=>x!==e)))}catch(x){}}
+function pwField(id,ac,label){return `<label class="fl">${label}<span class="pw-wrap"><input id="${id}" name="${id==="g-pw"?"password":"password2"}" type="password" dir="ltr" maxlength="72" autocomplete="${ac}" autocapitalize="off" spellcheck="false"><button type="button" class="pw-eye" data-pw="${id}" aria-label="${esc(L("Show password","إظهار كلمة المرور"))}" title="${esc(L("Show / hide password","إظهار / إخفاء كلمة المرور"))}">${ic("eye")}</button></span></label>`}
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="g-email"&&e.target.closest("#g-login"))S.authEmail=e.target.value});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".pw-eye");if(!b)return;e.preventDefault();const i=document.getElementById(b.dataset.pw);if(!i)return;const show=i.type==="password";i.type=show?"text":"password";b.classList.toggle("on",show);b.innerHTML=ic(show?"eyeoff":"eye");b.setAttribute("aria-pressed",show?"true":"false");i.focus()});
 async function sbAuthSubmit(form){
   const err=$("#g-err"),msg=$("#g-msg"),btn=$("#"+form+" button[type=submit]");const say=m=>{if(err)err.textContent=m};say("");if(msg)msg.hidden=true;
   const v=id=>{const el=$("#"+id);return el?el.value:""};
@@ -2395,10 +2402,10 @@ async function sbAuthSubmit(form){
       if(error)return say(error.message||t("authFail"));msg.textContent=t("authResetSent");msg.hidden=false;return}
     if(md==="signup"){const name=v("g-name").trim().slice(0,60);if(!name)return say(t("nameReq"));if(pw.length<8)return say(t("authPwShort"));
       btn.disabled=true;const {data,error}=await SB.auth.signUp({email,password:pw,options:{data:{name},emailRedirectTo:siteUrl()}});btn.disabled=false;
-      if(error)return say(error.message||t("authFail"));if(!data.session){msg.textContent=t("authConfirm");msg.hidden=false}return}
+      if(error)return say(error.message||t("authFail"));rememberEmail(email);if(!data.session){msg.textContent=t("authConfirm");msg.hidden=false}return}
     if(!pw)return say(t("authBad"));btn.disabled=true;const {error}=await SB.auth.signInWithPassword({email,password:pw});btn.disabled=false;
     if(error)return say(/invalid/i.test(error.message||"")?t("authBad"):(error.message||t("authFail")));
-    S.entered=true;try{sessionStorage.setItem("wr.in","1")}catch(x){}
+    rememberEmail(email);S.entered=true;try{sessionStorage.setItem("wr.in","1")}catch(x){}
   }catch(e){if(btn)btn.disabled=false;say(t("authFail"))}}
 let sbStarted=false;
 async function sbStart(session){
