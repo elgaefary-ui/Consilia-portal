@@ -1696,7 +1696,7 @@ function wbRender(){
   wbCtx();
 }
 function wbCtx(){const el=$("#wb-ctx");if(!el)return;const ed=can("board.edit");const ids=[...WB.sel].filter(id=>WB.items[id]);
-  const sig=ids.join(",")+"|"+ids.map(id=>{const x=WB.items[id];return [x.type,x.color,x.fs,x.taskId,x.text?1:0,x.b,x.i,x.al,x.tc,x.lock,x.dash,x.head,x.sw].join(":")}).join(",")+"|"+(WB.drag?1:0)+"|"+(WB.editing||"")+"|"+S.lang;
+  const sig=ids.join(",")+"|"+ids.map(id=>{const x=WB.items[id];return [x.type,x.color,x.fs,x.taskId,x.text?1:0,x.b,x.i,x.al,x.tc,x.lock,x.dash,x.head,x.sw,x.g].join(":")}).join(",")+"|"+(WB.drag?1:0)+"|"+(WB.editing||"")+"|"+S.lang;
   if(sig===WB.ctxSig)return;WB.ctxSig=sig;
   if(!ed||!ids.length||WB.drag){el.hidden=true;return}
   const items=ids.map(wbGet);const one=items.length===1?items[0]:null;const locked=items.every(x=>x.lock);let h="";
@@ -1719,6 +1719,8 @@ function wbCtx(){const el=$("#wb-ctx");if(!el)return;const ed=can("board.edit");
     if(one&&wbIsBox(one)&&one.type!=="image"&&(one.text||"").trim()&&can("task.create")&&!one.taskId)h+=`<button class="btn sm" data-act="wb-task">${ic("check")}${t("toTask")}</button>`;
   }
   h+=`<button class="icon-btn ${locked?"on":""}" data-act="wb-lock" title="${locked?L("Unlock","فك القفل"):L("Lock","قفل")}" aria-label="lock">${locked?"🔒":"🔓"}</button>`;
+  if(!locked&&items.length>1&&!items.every(x=>x.g&&x.g===items[0].g))h+=`<button class="btn sm" data-act="wb-group" title="${L("Group","تجميع")} (Ctrl/Cmd+G)">${L("Group","تجميع")}</button>`;
+  if(!locked&&items.some(x=>x.g))h+=`<button class="btn sm" data-act="wb-ungroup" title="${L("Ungroup","فك التجميع")} (Ctrl/Cmd+Shift+G)">${L("Ungroup","فك التجميع")}</button>`;
   if(!locked)h+=`<button class="icon-btn" data-act="wb-dup" title="${t("duplicate")} (Ctrl+D)" aria-label="${t("duplicate")}">${ic("copy")}</button><button class="icon-btn" data-act="wb-front" title="${t("toFront")}" aria-label="${t("toFront")}">${ic("up")}</button><button class="icon-btn" data-act="wb-back" title="${L("Send to back","للخلف")}" aria-label="back">${ic("down")}</button><button class="icon-btn" data-act="wb-del" title="Delete" aria-label="Delete">${ic("trash")}</button>`;
   el.innerHTML=h;el.hidden=false}
 function toWorld(e){const r=$("#wb-canvas").getBoundingClientRect();return [(e.clientX-r.left-WB.view.x)/WB.view.z,(e.clientY-r.top-WB.view.y)/WB.view.z]}
@@ -1737,10 +1739,10 @@ function wbDown(e){
   const tool=WB.tool;
   if(tool==="select"){
     if(handle&&tg&&!(WB.items[tg]&&WB.items[tg].lock)){const it=wbGet(tg);WB.drag={mode:"resize",id:tg,p0:p,r0:{x:it.x,y:it.y,w:it.w,h:it.h},start:{[tg]:1}};return}
-    if(tg){if(e.shiftKey){if(WB.sel.has(tg))WB.sel.delete(tg);else WB.sel.add(tg)}else if(!WB.sel.has(tg))WB.sel=new Set([tg]);
+    if(tg){const gt=[...wbGroupSet([tg])];if(e.shiftKey){if(WB.sel.has(tg))gt.forEach(k=>WB.sel.delete(k));else gt.forEach(k=>WB.sel.add(k))}else if(!WB.sel.has(tg))WB.sel=new Set(gt);
       const ids=new Set(WB.sel);[...WB.sel].forEach(s=>{const f=wbGet(s);if(f&&f.type==="frame")wbAll().forEach(o=>{if(o.id!==s&&o.type!=="frame"&&o.type!=="arrow"&&wbInside(o,f))ids.add(o.id)})});
       const start={};ids.forEach(k=>{const it=wbGet(k);if(!it||it.lock||(it.type==="arrow"&&(it.from||it.to)))return;start[k]=wbPos(it)});
-      WB.drag={mode:"move",p0:p,start,moved:false};wbSched();return}
+      WB.drag={mode:"move",p0:p,start,moved:false,copy:!!(e.altKey&&!e.shiftKey)};wbSched();return}
     if(!e.shiftKey)WB.sel=new Set();WB.drag={mode:"marquee",p0:p,p1:p,base:new Set(WB.sel)};wbSched();return;
   }
   if(BOXES.includes(tool)){WB.drag={mode:"create",type:tool,p0:p,p1:p};return}
@@ -1759,7 +1761,7 @@ function wbMove(e){
     for(const [id,s] of Object.entries(d.start))WB.local[id]=("x1" in s)?{x1:Math.round(s.x1+dx),y1:Math.round(s.y1+dy),x2:Math.round(s.x2+dx),y2:Math.round(s.y2+dy)}:{x:Math.round(s.x+dx),y:Math.round(s.y+dy)}}
   else if(d.mode==="resize"){const it=WB.items[d.id];const min=it&&it.type==="frame"?120:40;const w=Math.round(Math.max(min,d.r0.w+p[0]-d.p0[0]));let h=Math.round(Math.max(30,d.r0.h+p[1]-d.p0[1]));if(it&&(it.type==="image"||e.shiftKey)&&d.r0.w)h=Math.max(20,Math.round(w*d.r0.h/d.r0.w));WB.local[d.id]={w,h}}
   else if(d.mode==="marquee"){d.p1=p;const x1=Math.min(d.p0[0],p[0]),y1=Math.min(d.p0[1],p[1]),x2=Math.max(d.p0[0],p[0]),y2=Math.max(d.p0[1],p[1]);const s=new Set(d.base);
-    wbAll().forEach(it=>{let b;if(it.type==="arrow"){const [a,c]=wbArrowPts(it);b=[Math.min(a[0],c[0]),Math.min(a[1],c[1]),Math.max(a[0],c[0]),Math.max(a[1],c[1])]}else b=[+it.x,+it.y,+it.x+(+it.w||0),+it.y+(+it.h||0)];if(b[0]<x2&&b[2]>x1&&b[1]<y2&&b[3]>y1)s.add(it.id)});WB.sel=s;
+    wbAll().forEach(it=>{let b;if(it.type==="arrow"){const [a,c]=wbArrowPts(it);b=[Math.min(a[0],c[0]),Math.min(a[1],c[1]),Math.max(a[0],c[0]),Math.max(a[1],c[1])]}else b=[+it.x,+it.y,+it.x+(+it.w||0),+it.y+(+it.h||0)];if(b[0]<x2&&b[2]>x1&&b[1]<y2&&b[3]>y1)s.add(it.id)});WB.sel=wbGroupSet([...s]);
     const m=$("#wb-marquee");m.hidden=false;m.style.left=(x1*WB.view.z+WB.view.x)+"px";m.style.top=(y1*WB.view.z+WB.view.y)+"px";m.style.width=((x2-x1)*WB.view.z)+"px";m.style.height=((y2-y1)*WB.view.z)+"px"}
   else if(d.mode==="create"||d.mode==="arrow")d.p1=p;
   else if(d.mode==="pen"){const l=d.pts[d.pts.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])*WB.view.z>2.5&&d.pts.length<1500)d.pts.push([Math.round(p[0]),Math.round(p[1])])}
@@ -1772,7 +1774,8 @@ function wbUp(e){
   WB.ptrs.delete(e.pointerId);const d=WB.drag;if(!d)return;
   if(d.mode==="pinch"){if(WB.ptrs.size<2)WB.drag=null;return}
   WB.drag=null;const cv=$("#wb-canvas");if(cv)cv.classList.remove("panning");
-  if(d.mode==="move"&&d.moved){const ids=Object.keys(d.start);ids.forEach(id=>{const l=WB.local[id];if(l)wbPatch(id,Object.assign({},l))});setTimeout(()=>{ids.forEach(id=>{if(!(WB.drag&&WB.drag.start&&WB.drag.start[id]))delete WB.local[id]});wbSched()},4000)}
+  if(d.mode==="move"&&d.moved&&d.copy&&can("board.edit")){wbCopyMoved(d)}
+  else if(d.mode==="move"&&d.moved){const ids=Object.keys(d.start);ids.forEach(id=>{const l=WB.local[id];if(l)wbPatch(id,Object.assign({},l))});setTimeout(()=>{ids.forEach(id=>{if(!(WB.drag&&WB.drag.start&&WB.drag.start[id]))delete WB.local[id]});wbSched()},4000)}
   else if(d.mode==="resize"){const l=WB.local[d.id];if(l)wbPatch(d.id,Object.assign({},l));setTimeout(()=>{if(!WB.drag)delete WB.local[d.id];wbSched()},4000)}
   else if(d.mode==="marquee"){const m=$("#wb-marquee");if(m)m.hidden=true}
   else if(d.mode==="create"){const a=d.p0,b=d.p1;let w=Math.abs(b[0]-a[0]),h=Math.abs(b[1]-a[1]),x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]);const df=DEF[d.type];
@@ -1827,17 +1830,23 @@ function wbFlyRender(){const f=$("#wb-fly");if(!f)return;if(!WB.fly||!can("board
     <div class="fl-row">${[2,3,5,8].map(w=>`<button class="${WB.pen.w===w?"on":""}" data-act="wb-pen-w" data-w="${w}"><span style="display:block;width:22px;border-top:${w}px solid currentColor"></span></button>`).join("")}</div>`;
   f.innerHTML=h;f.hidden=false;f.className="wb-fly fly-"+WB.fly;const sec=f.parentElement,b=document.querySelector(`.wb-tools [data-f="${WB.fly}"]`);if(b&&sec){const r=b.getBoundingClientRect(),s=sec.getBoundingClientRect();f.style.top=(r.top-s.top-4)+"px"}}
 function wbDeleteSel(){if(!can("board.edit"))return;const ids=new Set([...WB.sel].filter(k=>!(WB.items[k]&&WB.items[k].lock)));Object.entries(WB.items).forEach(([id,it])=>{if(it.type==="arrow"&&(ids.has(it.from)||ids.has(it.to)))ids.add(id)});ids.forEach(wbDel);WB.sel=new Set([...WB.sel].filter(k=>!ids.has(k)))}
+function wbGroupSet(ids){const out=new Set(ids);const gs=new Set();ids.forEach(k=>{const it=WB.items[k];if(it&&it.g)gs.add(it.g)});if(gs.size)Object.keys(WB.items).forEach(k=>{const it=WB.items[k];if(it&&it.g&&gs.has(it.g))out.add(k)});return out}
+function wbGroup(){if(!can("board.edit"))return;const ids=[...WB.sel].filter(k=>WB.items[k]&&!WB.items[k].lock);if(ids.length<2)return;const g="g"+newId();ids.forEach(k=>wbPatch(k,{g}));toast(L("Grouped","تم التجميع"))}
+function wbUngroup(){if(!can("board.edit"))return;const ids=[...WB.sel].filter(k=>WB.items[k]&&WB.items[k].g);if(!ids.length)return;ids.forEach(k=>wbPatch(k,{g:""}));toast(L("Ungrouped","تم فك التجميع"))}
+function wbCopyMoved(d){const ids=Object.keys(d.start).filter(k=>WB.items[k]);const map={},gm={};ids.forEach(k=>{map[k]="i"+newId()+Math.random().toString(36).slice(2,5)});let z=wbMaxZ();const ns=new Set();
+  ids.forEach(k=>{const it=JSON.parse(JSON.stringify(WB.items[k]));Object.assign(it,WB.local[k]||{});if(it.g){gm[it.g]=gm[it.g]||"g"+newId();it.g=gm[it.g]}delete it.taskId;delete it.lock;it.z=++z;it.at=Date.now();it.by=S.uid||"";wbPut(map[k],it);ns.add(map[k]);delete WB.local[k]});
+  WB.sel=ns;wbSched()}
 function wbCopySel(){const ids=[...WB.sel].filter(i=>WB.items[i]);WB.clip=ids.map(i=>JSON.parse(JSON.stringify(WB.items[i])));WB.clipIds=ids;WB.pasteN=0;WB.clipText=ids.map(i=>(WB.items[i].text||"")).filter(Boolean).join("\n").trim()}
-function wbPasteClip(){if(!WB.clip||!WB.clip.length||!can("board.edit"))return;WB.pasteN=(WB.pasteN||0)+1;const off=30*WB.pasteN;const map={};WB.clipIds.forEach(k=>{map[k]="i"+newId()+Math.random().toString(36).slice(2,5)});let z=wbMaxZ();const ns=new Set();
+function wbPasteClip(){if(!WB.clip||!WB.clip.length||!can("board.edit"))return;WB.pasteN=(WB.pasteN||0)+1;const off=30*WB.pasteN;const gm={};const map={};WB.clipIds.forEach(k=>{map[k]="i"+newId()+Math.random().toString(36).slice(2,5)});let z=wbMaxZ();const ns=new Set();
   WB.clip.forEach((src,n)=>{const k=WB.clipIds[n];const it=JSON.parse(JSON.stringify(src));if(it.type==="arrow"){it.from=it.from&&map[it.from]?map[it.from]:null;it.to=it.to&&map[it.to]?map[it.to]:null;it.x1=(+it.x1||0)+off;it.y1=(+it.y1||0)+off;it.x2=(+it.x2||0)+off;it.y2=(+it.y2||0)+off}else{it.x=(+it.x||0)+off;it.y=(+it.y||0)+off}
-    delete it.taskId;delete it.lock;it.z=++z;it.at=Date.now();it.by=S.uid||"";wbPut(map[k],it);ns.add(map[k])});WB.sel=ns;wbSched()}
+    if(it.g){gm[it.g]=gm[it.g]||"g"+newId();it.g=gm[it.g]}delete it.taskId;delete it.lock;it.z=++z;it.at=Date.now();it.by=S.uid||"";wbPut(map[k],it);ns.add(map[k])});WB.sel=ns;wbSched()}
 function wbPasteText(txt){if(!can("board.edit"))return;txt=String(txt).replace(/\r/g,"").replace(/\n{3,}/g,"\n\n").trim().slice(0,3000);if(!txt)return;
   const cv=$("#wb-canvas");const r=cv.getBoundingClientRect();const cx=(r.width/2-WB.view.x)/WB.view.z,cy=(r.height/2-WB.view.y)/WB.view.z;const w=360,fs=22;
   const lines=txt.split("\n").reduce((a,l)=>a+Math.max(1,Math.ceil(l.length*fs*0.56/(w-12))),0);const h=Math.round(lines*fs*1.45+12);
   const id=wbNew("text",cx-w/2,cy-h/2,w,h,{text:txt});WB.sel=new Set([id]);wbSched()}
-function wbDuplicate(){if(!can("board.edit"))return;const ids=[...WB.sel].filter(k=>WB.items[k]);const map={};ids.forEach(k=>{map[k]="i"+newId()+Math.random().toString(36).slice(2,5)});let z=wbMaxZ();const ns=new Set();
+function wbDuplicate(){if(!can("board.edit"))return;const ids=[...wbGroupSet([...WB.sel].filter(k=>WB.items[k]))];const gm={};const map={};ids.forEach(k=>{map[k]="i"+newId()+Math.random().toString(36).slice(2,5)});let z=wbMaxZ();const ns=new Set();
   ids.forEach(k=>{const it=JSON.parse(JSON.stringify(WB.items[k]));if(it.type==="arrow"){if((it.from&&!map[it.from])||(it.to&&!map[it.to]))return;it.from=it.from?map[it.from]:null;it.to=it.to?map[it.to]:null;it.x1=(+it.x1||0)+30;it.y1=(+it.y1||0)+30;it.x2=(+it.x2||0)+30;it.y2=(+it.y2||0)+30}else{it.x=(+it.x||0)+30;it.y=(+it.y||0)+30}
-    delete it.taskId;it.z=++z;it.at=Date.now();it.by=S.uid||"";wbPut(map[k],it);ns.add(map[k])});WB.sel=ns}
+    if(it.g){gm[it.g]=gm[it.g]||"g"+newId();it.g=gm[it.g]}delete it.taskId;it.z=++z;it.at=Date.now();it.by=S.uid||"";wbPut(map[k],it);ns.add(map[k])});WB.sel=ns}
 function wbKey(e){
   const ed=can("board.edit"),k=(e.key||"").toLowerCase(),mod=e.ctrlKey||e.metaKey;
   if(e.code==="Space"){WB.space=true;e.preventDefault();return true}
@@ -1854,6 +1863,7 @@ function wbKey(e){
   if(mod&&k==="y"&&ed){e.preventDefault();wbRedo();return true}
   if(!mod&&!e.altKey&&k==="i"&&ed){const f=$("#wb-file");if(f){f.click();return true}}
   if(mod&&k==="d"&&ed){e.preventDefault();wbDuplicate();return true}
+  if(mod&&k==="g"&&ed){e.preventDefault();e.shiftKey?wbUngroup():wbGroup();return true}
   if(mod&&k==="a"){e.preventDefault();WB.sel=new Set(Object.keys(WB.items));wbSched();return true}
   if(mod&&(k==="="||k==="+")){e.preventDefault();wbZoomCenter(1.2);return true}
   if(mod&&k==="-"){e.preventDefault();wbZoomCenter(1/1.2);return true}
@@ -2134,6 +2144,8 @@ document.addEventListener("click",e=>{
       case "wb-color":{const c=a.dataset.c;[...WB.sel].forEach(k=>{const it=WB.items[k];if(it&&it.type!=="text"&&it.type!=="image")wbPatch(k,{color:c})});if(STICKY.includes(c))WB.lastSticky=c;else WB.lastShape=c;return}
       case "wb-fs":[...WB.sel].forEach(k=>{if(WB.items[k]&&WB.items[k].type==="text")wbPatch(k,{fs:+a.dataset.s})});return;
       case "wb-dup":wbDuplicate();return;
+      case "wb-group":wbGroup();return;
+      case "wb-ungroup":wbUngroup();return;
       case "wb-front":{let z=wbMaxZ();[...WB.sel].forEach(k=>wbPatch(k,{z:++z}));return}
       case "wb-del":wbDeleteSel();return;
       case "wb-task":{const k=[...WB.sel][0];const it=WB.items[k];if(it&&can("task.create"))taskModal((it.text||"").split("\n")[0].slice(0,200),nid=>wbPatch(k,{taskId:nid}));return}
