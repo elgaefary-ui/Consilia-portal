@@ -292,7 +292,7 @@ td .sel{height:30px;font-size:13px}
 .wb-svg .halo{fill:none;stroke:var(--accent);stroke-width:9;opacity:.28;stroke-linecap:round;stroke-linejoin:round}
 .wb-item{position:absolute;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
 .wb-tx{width:100%;max-height:100%;overflow:hidden;outline:0;white-space:pre-wrap;overflow-wrap:anywhere;text-align:var(--al,center);position:relative;padding:12px;line-height:1.35;user-select:text;-webkit-user-select:text}
-.wb-tx[contenteditable=true]{cursor:text;overflow:auto}
+.wb-tx[contenteditable=true],.wb-tx[contenteditable=plaintext-only]{cursor:text;overflow:auto}
 .wb-sticky{background:var(--c);color:#1E1F24;border-radius:3px;font-size:16px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 12px 20px -14px rgba(0,0,0,.35)}
 .wb-rrect{border-radius:26px!important}
 .wb-rect,.wb-rrect,.wb-ellipse{border:2.5px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--panel));color:var(--ink);border-radius:10px;font-size:15px}
@@ -1725,7 +1725,7 @@ function toWorld(e){const r=$("#wb-canvas").getBoundingClientRect();return [(e.c
 function wbPos(it){return it.type==="arrow"?{x1:+it.x1||0,y1:+it.y1||0,x2:+it.x2||0,y2:+it.y2||0}:{x:+it.x||0,y:+it.y||0}}
 function wbInside(o,f){return o.x>=f.x&&o.y>=f.y&&o.x+o.w<=f.x+f.w&&o.y+o.h<=f.y+f.h}
 function wbDown(e){
-  if(e.target.closest(".wb-tx[contenteditable=true]")||e.target.closest(".wb-tk"))return;
+  if(e.target.closest(".wb-tx[contenteditable=true],.wb-tx[contenteditable=plaintext-only]")||e.target.closest(".wb-tk"))return;
   const cv=$("#wb-canvas");cv.focus({preventScroll:true});
   WB.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(WB.ptrs.size===2){const d=WB.drag;if(d&&d.start)Object.keys(d.start).forEach(k=>delete WB.local[k]);const [a,b]=[...WB.ptrs.values()];WB.drag={mode:"pinch",d0:Math.hypot(a.x-b.x,a.y-b.y)||1,z0:WB.view.z,c0:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},v0:Object.assign({},WB.view)};wbSched();return}
@@ -1805,10 +1805,10 @@ function wbPrint(){
 function wbFit(){const cv=$("#wb-canvas");if(!cv)return;const r=cv.getBoundingClientRect();const b=wbBounds();if(!b){WB.view={x:r.width/2,y:r.height/2,z:1};wbApplyView();return}
   const pad=Math.min(80,r.width*0.08);const z=Math.max(0.1,Math.min(1.2,(r.width-pad*2)/Math.max(1,b[2]-b[0]),(r.height-pad*2)/Math.max(1,b[3]-b[1])));
   WB.view={z,x:r.width/2-(b[0]+b[2])/2*z,y:r.height/2-(b[1]+b[3])/2*z};wbApplyView()}
-function wbDbl(e){if(!can("board.edit"))return;const tg=e.target.closest(".wb-item");if(tg&&WB.items[tg.dataset.id]){wbStartEdit(tg.dataset.id);return}
+function wbDbl(e){if(!can("board.edit"))return;if(e.target.closest&&e.target.closest(".wb-tx[contenteditable]:not([contenteditable=false])"))return;const tg=e.target.closest(".wb-item");if(tg&&WB.items[tg.dataset.id]){wbStartEdit(tg.dataset.id,true);return}
   if(e.target.closest("[data-id]"))return;const p=toWorld(e);const id=wbNew("sticky",p[0]-90,p[1]-90,180,180);WB.sel=new Set([id]);wbEditSoon(id)}
-function wbStartEdit(id){const el=WB.els[id];if(!el||!can("board.edit")||(WB.items[id]&&(WB.items[id].type==="image"||WB.items[id].lock)))return;if(WB.editing&&WB.editing!==id)wbCommitEdit();WB.editing=id;WB.sel=new Set([id]);const tx=wbTx(el);tx.contentEditable="plaintext-only";if(tx.contentEditable!=="plaintext-only")tx.contentEditable="true";tx.focus();
-  const r=document.createRange();r.selectNodeContents(tx);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);wbSched()}
+function wbStartEdit(id,selAll){const el=WB.els[id];if(!el||!can("board.edit")||(WB.items[id]&&(WB.items[id].type==="image"||WB.items[id].lock)))return;if(WB.editing&&WB.editing!==id)wbCommitEdit();WB.editing=id;WB.sel=new Set([id]);const tx=wbTx(el);tx.contentEditable="plaintext-only";if(tx.contentEditable!=="plaintext-only")tx.contentEditable="true";tx.focus();
+  const r=document.createRange();r.selectNodeContents(tx);if(!selAll)r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);wbSched()}
 function wbCommitEdit(){const id=WB.editing;if(!id)return;WB.editing=null;const el=WB.els[id];
   if(el){const tx=wbTx(el);tx.contentEditable="false";const v=tx.textContent.slice(0,3000);const it=WB.items[id];
     if(it){const data={};if(v!==(it.text||""))data.text=v;if(it.type==="text"&&tx.scrollHeight+4>(+it.h||0))data.h=tx.scrollHeight+4;if(Object.keys(data).length)wbPatch(id,data)}}
